@@ -5,8 +5,8 @@ import {
   type BadgeColor,
 } from '@tourba/design-system';
 import {
-  ArrowUp, ArrowDown, Bell01, Download01, Droplets01, Edit01, Eye, LayersThree01, MarkerPin01, Moon01, Plus,
-  SearchLg, Sun, Thermometer01, Trash01, Users01,
+  ArrowUp, ArrowDown, Bell01, Download01, Droplets01, Edit01, Eye, LayersThree01, MarkerPin01, Plus,
+  SearchLg, Thermometer01, Trash01, Users01,
 } from '@untitledui/icons';
 
 type Parcel = {
@@ -40,14 +40,11 @@ function Kpi({ icon, label, value, delta, up }: { icon: typeof Users01; label: s
 }
 
 export function App() {
-  const [dark, setDark] = React.useState(false);
   const [period, setPeriod] = React.useState('30d');
   const [coop, setCoop] = React.useState<string | null>(null);
   const [query, setQuery] = React.useState('');
   const [cropFilter, setCropFilter] = React.useState<Record<string, boolean>>({ Agrumes: true, Olivier: true });
   const [area, setArea] = React.useState<[number, number]>([2, 20]);
-
-  React.useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; }, [dark]);
 
   const rows = parcels.filter((p) => (p.farmer + p.village + p.id).toLowerCase().includes(query.toLowerCase()));
 
@@ -65,7 +62,6 @@ export function App() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1">
-            <ButtonUtility hierarchy="tertiary" icon={dark ? Sun : Moon01} label={dark ? 'Thème clair' : 'Thème sombre'} onClick={() => setDark((d) => !d)} />
             <ButtonUtility hierarchy="tertiary" icon={Bell01} label="Notifications" />
             <Avatar size="md" name="Abdelilah Hadda" status="online" className="ml-3" />
           </div>

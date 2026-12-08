@@ -7,10 +7,10 @@ Tourba is about land: soil, crops and the people who work them. Its interfaces s
 ## Principles
 
 1. **Grey does the work, green decides.** Most of the screen is `bg-primary`, `bg-secondary` and the grey text tokens. Brand green (`button-primary-bg`, Brand/500 #158053) marks the one primary action per view.
-2. **Semantic tokens only.** Use `text-*`, `bg-*`, `border-*` and `fg-*` tokens, never primitives (`brand-500`, `gray-700`). They switch for dark mode by themselves.
+2. **Semantic tokens only.** Use `text-*`, `bg-*`, `border-*` and `fg-*` tokens, never primitives (`brand-500`, `gray-700`).
 3. **Calm containers.** 8px radius (`radius-md`) for controls, 12px (`radius-xl`) for cards, hairline `border-secondary` borders, and `shadow-xs` at most on resting surfaces.
 4. **Data first.** Numbers are big (`display-sm`), tabular and labelled; tables are the default for records.
-5. **Accessible by default.** Text meets 4.5:1 in both themes, every interactive element shows `focus-ring`, and status always has a word or icon, never colour alone.
+5. **Accessible by default.** Text meets 4.5:1, every interactive element shows `focus-ring`, and status always has a word or icon, never colour alone.
 
 ## Voice
 
@@ -20,7 +20,7 @@ Tourba is about land: soil, crops and the people who work them. Its interfaces s
 
 ## Colour
 
-All colours are semantic tokens with a light and a dark value; primitives exist only to feed them.
+All colours are semantic tokens; primitives exist only to feed them. Tourba is light-only: there is no dark theme.
 
 | Role | Tokens | Rule |
 |---|---|---|
@@ -34,8 +34,6 @@ All colours are semantic tokens with a light and a dark value; primitives exist 
 | Categories | `utility-<hue>-50…700` for gray, brand, error, warning, success, gray-blue, blue-light, blue, indigo, purple, pink, orange | Badges and tags: 50 fill, 200 border, 700 text. Charts and dots: 500. |
 | Logo | `logo-soil` #946832, `logo-leaf` #68AD44 | The logo's earth and leaf. Logo only, never UI. |
 | Focus | `focus-ring`, `focus-ring-error` | 2px outline, 2px offset. |
-
-Dark mode is a full second theme (`data-theme="dark"`); shadows fade out there by design, so borders carry the structure.
 
 ## Typography
 
@@ -82,7 +80,7 @@ Four forms, all in Assets › Logos and in React as `<Logo />`:
 - **Logomark:** the app tile alone. Favicons, app icons, collapsed sidebars.
 - **Symbol:** the field symbol (soil, furrows and leaf). Loaders and illustrations.
 
-Keep clear space of half the logo's height on every side, keep it at least 24px high, and never recolour, stretch or put it on busy photos. The lockup's text follows `text-brand-secondary`, so it works on both themes.
+Keep clear space of half the logo's height on every side, keep it at least 24px high, and never recolour, stretch or put it on busy photos. The lockup's text is `text-brand-secondary`.
 
 ## Components
 
@@ -118,7 +116,7 @@ import { Plus, SearchLg } from '@untitledui/icons';
 <Badge dot color="success">Tracked</Badge>
 ```
 
-Tailwind's default palette, type scale, radii and shadows are switched off: only Tourba tokens exist, named as in Figma (`bg-primary`, `text-tertiary`, `border-secondary`, `text-fg-quaternary`, `bg-utility-brand-50`, `text-display-xs`, `rounded-xl`, `shadow-xs`). Never write `dark:` colour overrides. Claude follows the `tourba-ui` skill in every Tourba project.
+Tailwind's default palette, type scale, radii and shadows are switched off: only Tourba tokens exist, named as in Figma (`bg-primary`, `text-tertiary`, `border-secondary`, `text-fg-quaternary`, `bg-utility-brand-50`, `text-display-xs`, `rounded-xl`, `shadow-xs`). Claude follows the `tourba-ui` skill in every Tourba project.
 
 ## Sources and assumptions
 

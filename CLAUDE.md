@@ -6,7 +6,7 @@
 - Logos live in `assets/logos/*.svg`; `npm run tokens` regenerates `src/components/logo-svgs.ts` from them.
 - Components live in `src/components/*.tsx`. Use Tailwind utilities with Tourba tokens only, list every class in full (no string-built class names), and use `forwardRef` for controls. Icons come from `@untitledui/icons` (external in the bundle).
 - Every component needs: a typed props interface with JSDoc, an export in `src/index.ts`, and guidelines plus a preview in `artifact/components/<Name>/`.
-- Colour pairs must pass WCAG AA in light AND dark. Check new tokens before adding them.
+- Tourba is light-only: there is no dark theme. Colour pairs must pass WCAG AA; check new tokens before adding them.
 - To refresh the claude.ai Design System page, run `node scripts/build-artifact.mjs <dir>` and publish `<dir>/project/`.
 - Every change that apps will see gets a line under `## Unreleased` in `CHANGELOG.md`, saying what changed and, for breaking changes, exactly what apps must change.
 - Release with `npm run release -- patch|minor|major` (from a clean, up-to-date main). Patch is for fixes. Minor adds components, props, tokens or polish. Major renames or removes something.

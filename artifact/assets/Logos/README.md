@@ -1,6 +1,6 @@
 # Logos
 
-The Tourba marks, exported from the Figma Logos page. Colours: soil `#946832` and leaf `#68AD44`; in the lockup file the "Tourba Platform" text is `currentColor`, so it draws black in an `<img>`; the React `<Logo />` colours it with `text-brand-secondary` (brand green, lighter in dark mode).
+The Tourba marks, exported from the Figma Logos page. Colours: soil `#946832` and leaf `#68AD44`; in the lockup file the "Tourba Platform" text is `currentColor`, so it draws black in an `<img>`; the React `<Logo />` colours it with `text-brand-secondary` (brand green).
 
 - `tourba-lockup.svg`: app tile + "Tourba Platform". App headers, sign-in.
 - `tourba-wordmark.svg`: TOURBA with the symbol in the O. Marketing, documents.

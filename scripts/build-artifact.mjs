@@ -18,7 +18,6 @@ const alias = (ref) => {
 };
 const primUsage = {
   gray: 'Neutral primitive (light mode). Reach for the semantic text-/bg-/border- tokens in UI.',
-  'gray-dark': 'Neutral primitive for dark mode. Used through the semantic tokens.',
   brand: 'Tourba green primitive. Brand/500 #158053 is the primary button; use semantic brand tokens elsewhere.',
   error: 'Error primitive. Used through error semantic tokens.', warning: 'Warning primitive. Used through warning semantic tokens.',
   success: 'Success primitive. Used through success semantic tokens.',
@@ -34,12 +33,11 @@ for (const [scale, v] of Object.entries(t.primitives)) {
 const c = t.color;
 for (const x of [...c.text, ...c.border, ...c.fg, ...c.bg, ...c.component]) {
   if (colors.some((y) => y.name === x.name)) continue; // logo-soil / logo-leaf are already primitives
-  colors.push({ name: x.name, value: { light: alias(x.light), dark: alias(x.dark) }, usage: x.usage ?? '' });
+  colors.push({ name: x.name, value: alias(x.value), usage: x.usage ?? '' });
 }
-for (const [hue, h] of Object.entries(c.utility.hues)) {
+for (const [hue, scale] of Object.entries(c.utility.hues)) {
   for (const step of c.utility.steps) {
-    const d = (h.darkMap ?? c.utility.darkMap)[step];
-    colors.push({ name: `utility-${hue}-${step}`, value: { light: `{${h.light}-${step}}`, dark: `{${h.dark}-${d}}` }, usage: c.utility.usage });
+    colors.push({ name: `utility-${hue}-${step}`, value: `{${scale}-${step}}`, usage: c.utility.usage });
   }
 }
 const sizes = t.type.sizes;
@@ -58,7 +56,7 @@ const pageTokens = {
   },
   spacing: { note: t.spacing.usage, tokens: Object.entries(t.spacing.figma).map(([k, v]) => ({ name: `spacing-${k}`, value: `${v}px`, usage: `Tailwind ${v / 4} (e.g. p-${v / 4}, gap-${v / 4}).` })) },
   radius: { tokens: Object.entries(t.radius).map(([k, v]) => ({ name: `radius-${k}`, value: v, usage: `rounded-${k}` })) },
-  shadow: { note: 'Shadows fade out in dark mode by design (as in Figma); rely on borders there.', tokens: Object.entries(t.shadow).map(([k, v]) => ({ name: `shadow-${k}`, value: { light: v.light, dark: v.dark }, usage: `shadow-${k}` })) },
+  shadow: { tokens: Object.entries(t.shadow).map(([k, v]) => ({ name: `shadow-${k}`, value: v, usage: `shadow-${k}` })) },
   width: { tokens: Object.entries(t.width).map(([k, v]) => ({ name: `width-${k}`, value: v, usage: `max-w-${k}` })) },
   blur: { tokens: Object.entries(t.blur).map(([k, v]) => ({ name: `blur-${k}`, value: v, usage: `backdrop-blur-${k}` })) },
 };

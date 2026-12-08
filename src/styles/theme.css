@@ -1,5 +1,4 @@
 /* Tourba — Tailwind v4 theme, generated from tokens/tokens.json. Do not edit by hand. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 @theme {
   --color-*: initial;

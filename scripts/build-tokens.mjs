@@ -1,4 +1,4 @@
-// Generates src/styles/tokens.css (CSS variables, light + dark) and
+// Generates src/styles/tokens.css (CSS variables, light only) and
 // src/styles/theme.css (Tailwind v4 theme) from tokens/tokens.json.
 // tokens.json is the single source of truth: edit it, then `npm run tokens`.
 //
@@ -27,20 +27,15 @@ function resolve(ref) {
   return v;
 }
 
-// Flatten every themed colour into [{ name, light, dark }].
+// Flatten every colour into [{ name, value }]. Tourba is light-only.
 const c = t.color;
 const semantic = [...c.text, ...c.border, ...c.fg, ...c.bg, ...c.component].map((x) => ({
-  name: x.name, light: resolve(x.light), dark: resolve(x.dark),
+  name: x.name, value: resolve(x.value),
 }));
 const utility = [];
-for (const [hue, h] of Object.entries(c.utility.hues)) {
+for (const [hue, scale] of Object.entries(c.utility.hues)) {
   for (const step of c.utility.steps) {
-    const darkStep = (h.darkMap ?? c.utility.darkMap)[step];
-    utility.push({
-      name: `utility-${hue}-${step}`,
-      light: t.primitives[h.light][step],
-      dark: t.primitives[h.dark][darkStep],
-    });
+    utility.push({ name: `utility-${hue}-${step}`, value: t.primitives[scale][step] });
   }
 }
 const colours = [...semantic, ...utility];
@@ -48,20 +43,16 @@ const colours = [...semantic, ...utility];
 // ---- tokens.css ----------------------------------------------------------------------------
 const decl = (k, v) => `  --tb-${k}: ${v};`;
 let css = `/* Tourba — generated from tokens/tokens.json. Do not edit by hand. */\n\n`;
-css += `:root,\n[data-theme="light"] {\n`;
-css += colours.map((x) => decl(x.name, x.light)).join('\n') + '\n';
-css += Object.entries(t.shadow).map(([k, v]) => decl(`shadow-${k}`, v.light)).join('\n') + '\n';
-css += `  color-scheme: light;\n}\n\n`;
-css += `[data-theme="dark"],\n.dark {\n`;
-css += colours.filter((x) => x.dark !== x.light).map((x) => decl(x.name, x.dark)).join('\n') + '\n';
-css += Object.entries(t.shadow).map(([k, v]) => decl(`shadow-${k}`, v.dark)).join('\n') + '\n';
-css += `  color-scheme: dark;\n}\n`;
+css += `:root {\n`;
+css += colours.map((x) => decl(x.name, x.value)).join('\n') + '\n';
+css += Object.entries(t.shadow).map(([k, v]) => decl(`shadow-${k}`, v)).join('\n') + '\n';
+css += `  color-scheme: light;\n}\n`;
 writeFileSync(new URL('tokens.css', out), css);
 
 // ---- theme.css (Tailwind v4) -----------------------------------------------------------------
 const L = [];
 L.push('/* Tourba — Tailwind v4 theme, generated from tokens/tokens.json. Do not edit by hand. */');
-L.push('@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));', '');
+L.push('');
 L.push('@theme {');
 // Switch off Tailwind's default palette, radii, shadows and type scale: only Tourba values exist.
 L.push('  --color-*: initial;');

@@ -35,7 +35,7 @@ import { Plus } from '@untitledui/icons';
 <Button iconLeading={Plus}>Add parcel</Button>
 ```
 
-Dark mode: `data-theme="dark"` (or class `dark`) on `<html>`.
+Tourba interfaces are light-only: there is no dark theme.
 
 ## Versions
 
@@ -65,7 +65,7 @@ npx tourba-ds upgrade --major    # allow a breaking upgrade (read the changelog 
 
 | Path | What |
 |---|---|
-| `tokens/tokens.json` | Source of truth: colours (light/dark), type, spacing, radius, shadow, blur, motion |
+| `tokens/tokens.json` | Source of truth: colours (light only), type, spacing, radius, shadow, blur, motion |
 | `src/styles/` | Generated `tokens.css` (CSS variables) and `theme.css` (Tailwind v4 theme) |
 | `src/components/` | React components |
 | `assets/logos/` | Lockup, wordmark, logomark and symbol (SVG) |

@@ -16,7 +16,7 @@ export interface LogoProps extends React.HTMLAttributes<HTMLSpanElement> {
   label?: string;
 }
 
-/** The Tourba logo, inlined as SVG (Figma FOUNDATIONS › Logos). The lockup text follows text-brand-secondary, so it stays readable in dark mode. */
+/** The Tourba logo, inlined as SVG (Figma FOUNDATIONS › Logos). The lockup text is coloured text-brand-secondary. */
 export function Logo({ variant = 'lockup', height = 32, label = 'Tourba', className, style, ...rest }: LogoProps) {
   return (
     <span
