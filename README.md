@@ -7,7 +7,7 @@ The Tourba design system: design tokens, a Tailwind v4 theme and React component
 ## Use it in a project
 
 ```bash
-npm i github:abdelilahhdinnov/Tourba-Design-System#v0.1.0 @untitledui/icons
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.2.0 @untitledui/icons
 ```
 
 Always install a release tag (`#vX.Y.Z`), so each app stays on a known version until you choose to upgrade. See [Versions](#versions).

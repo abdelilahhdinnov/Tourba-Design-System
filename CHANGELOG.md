@@ -10,6 +10,8 @@ Write new entries under **Unreleased**. `npm run release` moves them under the n
 
 ## Unreleased
 
+## 0.2.0 (2026-12-08)
+
 ### Added
 - Components: `Sidebar` (app navigation, collapsible), `Card`, `Stat` (KPI with trend), `Table` (sortable columns, toolbar, footer, row click), `Tabs` (button and underline styles), `Alert`, `Modal` (focus trap, Escape, focus restore).
 
