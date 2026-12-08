@@ -94,10 +94,10 @@ Each has guidelines and a live preview on this page.
 
 ## Using it in code (React + Tailwind v4)
 
-The code lives in the private `tourba-design-system` repository. `tokens/tokens.json` is the source of truth; `npm run build` generates the CSS variables and the Tailwind theme.
+The code lives in the private `abdelilahhdinnov/Tourba-Design-System` repository. `tokens/tokens.json` is the source of truth; `npm run build` generates the CSS variables and the Tailwind theme.
 
 ```bash
-npm i github:abdelilahhdinnov/tourba-design-system#v0.1.0 @untitledui/icons
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.1.0 @untitledui/icons
 ```
 
 ```css

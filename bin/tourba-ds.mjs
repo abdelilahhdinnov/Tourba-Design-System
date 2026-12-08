@@ -9,7 +9,7 @@ import { existsSync, readFileSync, cpSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const REPO = 'abdelilahhdinnov/tourba-design-system';
+const REPO = 'abdelilahhdinnov/Tourba-Design-System';
 const PKG = '@tourba/design-system';
 // TOURBA_DS_SOURCE overrides the git URL (for testing against a local clone).
 const SOURCE = process.env.TOURBA_DS_SOURCE;

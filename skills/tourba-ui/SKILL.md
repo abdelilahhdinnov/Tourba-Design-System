@@ -22,7 +22,7 @@ Every Tourba interface uses the `@tourba/design-system` package. Its tokens, Tai
 ## Setup (React + Tailwind v4)
 
 ```bash
-npm i github:abdelilahhdinnov/tourba-design-system#v0.1.0 @untitledui/icons
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.1.0 @untitledui/icons
 ```
 
 Always install a release tag. For an existing app, run `npx tourba-ds version` to see the installed version, and `npx tourba-ds upgrade` to move to the latest release. Never install from `main` and never edit `node_modules`. If a component lacks something you need, say so instead of working around it.
@@ -66,4 +66,4 @@ In `index.html`, load Inter at weights 400, 500, 600 and 700 from Google Fonts (
 
 ## Reference
 
-The browsable design system (brand book, tokens, live components, logos) is at https://claude.ai/artifact/GfCMkxCB1NYiBZb83Kuckh. The token source of truth is `tokens/tokens.json` in the design-system repo (`abdelilahhdinnov/tourba-design-system`). The Figma file is the design reference: https://www.figma.com/design/Jaia4rczgqCwKzGsNfc5Yi
+The browsable design system (brand book, tokens, live components, logos) is at https://claude.ai/artifact/GfCMkxCB1NYiBZb83Kuckh. The token source of truth is `tokens/tokens.json` in the design-system repo (`abdelilahhdinnov/Tourba-Design-System`). The Figma file is the design reference: https://www.figma.com/design/Jaia4rczgqCwKzGsNfc5Yi

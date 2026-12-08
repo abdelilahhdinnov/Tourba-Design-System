@@ -48,7 +48,7 @@ try {
 
 // Keep install examples pointing at the newest release.
 for (const f of ['README.md', 'skills/tourba-ui/SKILL.md']) {
-  writeFileSync(f, readFileSync(f, 'utf8').replace(/tourba-design-system#v\d+\.\d+\.\d+/g, `tourba-design-system#v${next}`));
+  writeFileSync(f, readFileSync(f, 'utf8').replace(/Tourba-Design-System#v\d+\.\d+\.\d+/g, `Tourba-Design-System#v${next}`));
 }
 
 sh('npm run build', { quiet: true });
