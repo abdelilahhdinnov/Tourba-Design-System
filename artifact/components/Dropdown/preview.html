@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Dropdown — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row',style:{alignItems:'flex-start',minHeight:260}}, h(T.Dropdown,{label:'Options',items:[{label:'View parcel',icon:I.Eye},{label:'Edit',icon:I.Edit01,shortcut:'⌘E'},{label:'Duplicate',icon:I.Copy01},'divider',{label:'Delete',icon:I.Trash01,destructive:true}]}), h(T.Dropdown,{trigger:'icon','aria-label':'Row actions',items:[{label:'View',icon:I.Eye},{label:'Archive',icon:I.Archive}]})));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=140 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>VerificationCodeInput — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'}, h(T.VerificationCodeInput,{label:'Code sent to your phone',digits:4}), h(T.VerificationCodeInput,{label:'Six-digit code',digits:6,size:'sm'})));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ButtonGroup — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'},
+ h(T.ButtonGroup,{'aria-label':'Period',defaultValue:'30d',items:[{value:'7d',label:'7 days'},{value:'30d',label:'30 days'},{value:'12m',label:'12 months'}]}),
+ h(T.ButtonGroup,{'aria-label':'Layout',defaultValue:'grid',size:'sm',items:[{value:'grid',label:'Grid',icon:I.Grid01},{value:'list',label:'List',icon:I.List},{value:'map',label:'Map',icon:I.Map01,dot:true}]})));
+</script>
+</body>
+</html>

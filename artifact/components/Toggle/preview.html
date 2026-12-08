@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Toggle — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'}, h(T.Toggle,{label:'Alerts only',hint:'Show parcels that need a visit.',defaultChecked:true}), h(T.Toggle,{label:'Slim',variant:'slim',size:'md'}), h(T.Toggle,{label:'Disabled',disabled:true})));
+</script>
+</body>
+</html>

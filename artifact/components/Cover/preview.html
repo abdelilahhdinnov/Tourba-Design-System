@@ -1,0 +1,55 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tourba Design System</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg-primary); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .band { position:absolute; top:0; left:0; width:960px; height:120px; }
+  .band svg { display:block; width:960px; height:120px; }
+  .green { fill:var(--brand-500); }
+  .deep { fill:var(--brand-800); }
+  .soil { fill:var(--logo-soil); }
+  .leaf { fill:var(--logo-leaf); }
+  .tint { fill:var(--brand-100); }
+  .cut { fill:var(--bg-primary); }
+  .slab { rx:var(--radius-xl); }
+  .words { position:absolute; left:var(--spacing-3xl); right:var(--spacing-3xl); bottom:var(--spacing-3xl); }
+  .name { margin:0; font-size:64px; line-height:.95; font-weight:600; letter-spacing:-.02em; color:var(--text-primary); white-space:nowrap; }
+  .tag { margin:var(--spacing-lg) 0 0 2px; max-width:440px; font-size:14px; line-height:20px; color:var(--text-tertiary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 120" width="960" height="120">
+<!--
+  blocks      brand-500 slab 360×120 bled off top-left (Tourba green, largest) · logo-soil field 232×96 · brand-800 deep strip · logo-leaf disc and half-round · brand-100 tint strip · ≈40% of the band
+  arrangement top-band skeleton (name too wide for the 440 zone at 64px): a ploughed field read left to right, green slab, soil field, then strips of unequal furrows bleeding off the right edge
+  pattern     furrows, from the logo's field symbol (soil, rows, leaf): pills cut into the soil block in bg-primary at a spacing-xl pitch, the leaf as a disc + half-round
+  scales      furrow height spacing-sm (rx = half: radius-full), pitch spacing-xl 16, slab corners radius-xl 12, gutters spacing-xl, insets spacing-3xl 24
+-->
+<rect class="green slab" x="-16" y="-16" width="360" height="136" rx="12"/>
+<circle class="leaf" cx="296" cy="56" r="24"/>
+<rect class="soil slab" x="360" y="12" width="232" height="96" rx="12"/>
+<rect class="cut" x="376" y="30" width="200" height="6" rx="3"/>
+<rect class="cut" x="376" y="46" width="168" height="6" rx="3"/>
+<rect class="cut" x="376" y="62" width="200" height="6" rx="3"/>
+<rect class="cut" x="376" y="78" width="136" height="6" rx="3"/>
+<rect class="cut" x="376" y="94" width="184" height="6" rx="3"/>
+<rect class="deep" x="608" y="12" width="368" height="40" rx="20"/>
+<path class="leaf" d="M608 108 a40 40 0 0 1 80 0 z"/>
+<rect class="tint" x="704" y="68" width="160" height="40" rx="20"/>
+<rect class="green" x="880" y="68" width="96" height="40" rx="20"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Tourba Design System</h1>
+<p class="tag">One calm, clear interface language for every Tourba product, from the field to the cooperative.</p>
+</div>
+</div>
+</body>
+</html>

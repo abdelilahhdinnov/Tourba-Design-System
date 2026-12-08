@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Badge — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'}, h('div',{className:'tb-row',style:{padding:0}}, h(T.Badge,{dot:true,color:'success'},'Tracked'), h(T.Badge,{dot:true,color:'warning'},'To visit'), h(T.Badge,{dot:true,color:'error'},'Alert'), h(T.Badge,{color:'brand'},'Olive'), h(T.Badge,{color:'orange'},'Citrus'), h(T.Badge,{color:'blue-light'},'Cereals')), h('div',{className:'tb-row',style:{padding:0}}, h(T.Badge,{type:'badge',color:'gray'},'Draft'), h(T.Badge,{type:'modern',iconLeading:I.ArrowRight},'Modern'), h(T.Badge,{size:'lg',color:'purple',onRemove:function(){}},'Removable')), h(T.BadgeGroup,{badge:'New',color:'brand'},'Field reports are now available')));
+</script>
+</body>
+</html>

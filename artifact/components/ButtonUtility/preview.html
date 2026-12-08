@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ButtonUtility — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row'}, h(T.ButtonUtility,{icon:I.Copy01,label:'Copy'}), h(T.ButtonUtility,{icon:I.Edit01,label:'Edit'}), h(T.ButtonUtility,{icon:I.Trash01,label:'Delete'}), h(T.ButtonUtility,{icon:I.Share07,label:'Share',hierarchy:'tertiary'}), h(T.ButtonUtility,{icon:I.Archive,label:'Archive',size:'xs'}), h(T.CloseButton,{'aria-label':'Close'})));
+</script>
+</body>
+</html>

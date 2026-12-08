@@ -1,0 +1,15 @@
+<!-- @dsCard group="Actions" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'},
+ h('div',{className:'tb-row',style:{padding:0}}, h(T.Button,{iconLeading:I.Plus},'Add parcel'), h(T.Button,{hierarchy:'secondary',iconLeading:I.Download01},'Export'), h(T.Button,{hierarchy:'tertiary'},'Cancel'), h(T.Button,{hierarchy:'link-color',iconTrailing:I.ArrowRight},'View report'), h(T.Button,{hierarchy:'link-gray'},'Learn more')),
+ h('div',{className:'tb-row',style:{padding:0}}, h(T.Button,{destructive:true,iconLeading:I.Trash01},'Delete'), h(T.Button,{hierarchy:'secondary',destructive:true},'Revoke'), h(T.Button,{loading:true,loadingText:'Saving…'},'Save'), h(T.Button,{disabled:true},'Disabled'), h(T.Button,{hierarchy:'secondary','aria-label':'Settings',iconLeading:I.Settings01})),
+ h('div',{className:'tb-row',style:{padding:0}}, h(T.Button,{size:'sm'},'Small'), h(T.Button,{size:'md'},'Medium'), h(T.Button,{size:'lg'},'Large'), h(T.Button,{size:'xl'},'Extra large'))));
+</script>
+</body>
+</html>

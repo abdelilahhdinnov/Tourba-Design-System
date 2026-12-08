@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Input — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack',style:{maxWidth:360}}, h(T.Input,{label:'Email',placeholder:'olivia@tourba.ma',icon:I.Mail01,hint:'We will never share it.',tooltip:'Used for field reports'}), h(T.Input,{label:'Parcel area',leadingText:'ha',defaultValue:'12.4',required:true}), h(T.Input,{label:'Phone',defaultValue:'06 12',error:'Enter a full phone number.'})));
+</script>
+</body>
+</html>

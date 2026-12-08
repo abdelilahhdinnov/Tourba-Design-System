@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProgressBar — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack',style:{maxWidth:420}}, h(T.ProgressBar,{value:82,'aria-label':'Irrigation'}), h(T.ProgressBar,{value:40,label:'bottom','aria-label':'Upload'}), h('div',{style:{paddingTop:8}}, h(T.ProgressBar,{value:64,label:'top-floating','aria-label':'Season'}))));
+</script>
+</body>
+</html>

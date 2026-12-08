@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Select — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack',style:{maxWidth:340,minHeight:300}}, h(T.Select,{label:'Cooperative',placeholder:'Select a cooperative',hint:'Parcels are grouped by cooperative.',options:[{value:'souss',label:'Souss',supportingText:'112 parcels'},{value:'chtouka',label:'Chtouka',supportingText:'79 parcels'},{value:'haouz',label:'Haouz',supportingText:'57 parcels',disabled:true}]})));
+</script>
+</body>
+</html>

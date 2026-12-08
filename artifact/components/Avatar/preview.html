@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Avatar — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'}, h('div',{className:'tb-row',style:{padding:0}}, h(T.Avatar,{size:'xs',name:'Fatima Alaoui'}), h(T.Avatar,{size:'sm',name:'Youssef Benali'}), h(T.Avatar,{size:'md',name:'Khadija Amrani',status:'online'}), h(T.Avatar,{size:'lg',name:'Hassan Idrissi',verified:true}), h(T.Avatar,{size:'xl'}), h(T.Avatar,{size:'2xl',name:'Salma Ouazzani'})), h(T.AvatarLabelGroup,{size:'md',name:'Fatima Zahra Alaoui',subtitle:'P-1042 · Ouled Teima'}), h(T.AvatarGroup,{size:'sm',max:4,onAdd:function(){},people:[{name:'Fatima Alaoui'},{name:'Youssef Benali'},{name:'Khadija Amrani'},{name:'Hassan Idrissi'},{name:'Salma Ouazzani'},{name:'Omar Tazi'}]})));
+</script>
+</body>
+</html>

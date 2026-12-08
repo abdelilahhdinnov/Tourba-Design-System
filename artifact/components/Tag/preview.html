@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tag — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row'}, h(T.Tag,{checked:true},'Citrus'), h(T.Tag,{checked:false},'Olive'), h(T.Tag,{dot:true},'Online'), h(T.Tag,{count:12},'Parcels'), h(T.Tag,{onRemove:function(){}},'Taroudant')));
+</script>
+</body>
+</html>

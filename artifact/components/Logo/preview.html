@@ -1,0 +1,12 @@
+<!-- @dsCard group="Media and brand" height=140 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Logo — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row',style:{gap:32}}, h(T.Logo,{}), h(T.Logo,{variant:'wordmark',height:28}), h(T.Logo,{variant:'logomark',height:40}), h(T.Logo,{variant:'symbol',height:40})));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Slider — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack',style:{maxWidth:420,padding:'16px 24px'}}, h(T.Slider,{'aria-label':'Area',defaultValue:[4,18],max:30,label:'bottom',formatValue:function(v){return v+' ha'}}), h(T.Slider,{'aria-label':'Threshold',defaultValue:60,label:'top-floating',formatValue:function(v){return v+'%'}})));
+</script>
+</body>
+</html>

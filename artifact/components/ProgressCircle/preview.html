@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=240 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProgressCircle — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row',style:{alignItems:'flex-end'}}, h(T.ProgressCircle,{value:68,size:'xs',label:'Visits done'}), h(T.ProgressCircle,{value:42,size:'xs',shape:'half',label:'Season'}), h(T.ProgressCircle,{value:90,size:'xxs'})));
+</script>
+</body>
+</html>

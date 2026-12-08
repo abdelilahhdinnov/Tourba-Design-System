@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=160 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tooltip — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row',style:{paddingTop:80,justifyContent:'center'}}, h(T.Tooltip,{title:'Irrigation',description:'Share of the water need covered over the period.',placement:'top'}, h(T.Button,{hierarchy:'secondary'},'Hover me')), h(T.HelpIcon,{title:'Help text'})));
+</script>
+</body>
+</html>

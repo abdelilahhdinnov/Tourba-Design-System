@@ -1,0 +1,15 @@
+/* Tourba design system — import AFTER `@import "tailwindcss";` in your app's CSS. */
+@import "./tokens.css";
+@import "./theme.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    background: var(--tb-bg-primary);
+    color: var(--tb-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--tb-focus-ring); outline-offset: 2px; }
+  ::selection { background: var(--tb-utility-brand-100); }
+}

@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@import "../../src/styles/index.css";
+@source "../../src/components";
+@source "../../artifact/components";
+body { margin: 0; font-family: var(--font-sans); background: var(--tb-bg-primary); color: var(--tb-text-primary); }
+.tb-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; }
+.tb-stack { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
