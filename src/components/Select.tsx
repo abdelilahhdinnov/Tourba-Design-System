@@ -160,11 +160,11 @@ export function Select({
                   aria-selected={isSel} aria-disabled={o.disabled || undefined}
                   onPointerMove={() => !o.disabled && setActive(i)}
                   onClick={() => choose(i)}
-                  className="px-1.5 py-px"
+                  className="px-2 py-px"
                 >
                   <div
                     className={cx(
-                      'flex cursor-pointer items-center gap-2 rounded-sm py-2.5 pl-2 pr-2.5',
+                      'flex cursor-pointer items-center gap-2 rounded-sm py-3 pl-2 pr-3',
                       size === 'sm' ? 'text-sm' : 'text-md',
                       i === active && 'bg-primary_hover',
                       o.disabled && 'cursor-not-allowed opacity-50',

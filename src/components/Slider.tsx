@@ -58,7 +58,7 @@ export function Slider<V extends SliderValue>({
   const hi = pct(range ? vals[1] : vals[0]);
 
   return (
-    <div className={cx('w-full', label === 'top-floating' && 'pt-10', label === 'bottom' && 'pb-7', disabled && 'opacity-50', className)}>
+    <div className={cx('w-full', label === 'top-floating' && 'pt-12', label === 'bottom' && 'pb-8', disabled && 'opacity-50', className)}>
       <div
         ref={track}
         className={cx('relative flex h-6 touch-none items-center', disabled ? 'cursor-not-allowed' : 'cursor-pointer')}

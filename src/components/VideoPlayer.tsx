@@ -51,7 +51,7 @@ export function VideoPlayer({ src, poster, title, size = 'md', captions, classNa
   return (
     <div
       ref={box} role="group" aria-label={title}
-      className={cx('group relative aspect-video w-full overflow-hidden rounded-xl bg-black', className)}
+      className={cx('group relative aspect-video w-full overflow-hidden rounded-lg bg-black', className)}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
         if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }

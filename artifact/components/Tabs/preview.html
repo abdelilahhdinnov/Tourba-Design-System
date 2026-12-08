@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tabs — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack'}, h(T.Tabs,{'aria-label':'Parcel',variant:'underline',items:[{id:'o',label:'Overview'},{id:'v',label:'Visits',badge:3},{id:'w',label:'Water'},{id:'d',label:'Documents'}]}), h(T.Tabs,{'aria-label':'View',items:[{id:'a',label:'All parcels'},{id:'t',label:'Tracked'},{id:'x',label:'Alerts',badge:2}]}), h(T.Tabs,{'aria-label':'Brand',variant:'button-brand',items:[{id:'a',label:'This season'},{id:'b',label:'Last season'}]})));
+</script>
+</body>
+</html>

@@ -21,14 +21,14 @@ export interface FieldProps {
 export function Field({ id, label, hideLabel, required, tooltip, hint, error, disabled, className, children }: FieldProps) {
   const msg = error ?? hint;
   return (
-    <div className={cx('flex flex-col gap-1.5', className)}>
+    <div className={cx('flex flex-col gap-2', className)}>
       {label && (
-        <div className={cx('flex items-center gap-0.5', hideLabel && 'sr-only')}>
+        <div className={cx('flex items-center gap-1', hideLabel && 'sr-only')}>
           <label htmlFor={id} className={cx('text-sm font-medium text-secondary', disabled && 'text-disabled')}>
             {label}
-            {required && <span aria-hidden="true" className="ml-0.5 text-brand-tertiary">*</span>}
+            {required && <span aria-hidden="true" className="ml-1 text-brand-tertiary">*</span>}
           </label>
-          {tooltip && <HelpIcon title={tooltip} className="ml-0.5" />}
+          {tooltip && <HelpIcon title={tooltip} className="ml-1" />}
         </div>
       )}
       {children}
@@ -48,5 +48,5 @@ export const controlBox = {
     'focus-within:ring-1 has-[:disabled]:cursor-not-allowed has-[:disabled]:bg-disabled_subtle has-[:disabled]:border-disabled',
   ok: 'border-primary focus-within:border-brand focus-within:ring-brand',
   error: 'border-error_subtle focus-within:border-error focus-within:ring-error',
-  size: { sm: 'h-10 px-3 gap-2', md: 'h-11 px-3.5 gap-2' },
+  size: { sm: 'h-10 px-3 gap-2', md: 'h-11 px-4 gap-2' },
 };

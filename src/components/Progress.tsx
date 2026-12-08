@@ -18,7 +18,7 @@ export function ProgressBar({ value, label = 'right', formatValue, className, ..
   const text = formatValue ? formatValue(v) : `${Math.round(v)}%`;
   const floating = label === 'top-floating' || label === 'bottom-floating';
   return (
-    <div className={cx('flex w-full', label === 'right' ? 'items-center gap-3' : 'flex-col gap-2', floating && (label === 'top-floating' ? 'pt-10' : 'pb-10'), className)}>
+    <div className={cx('flex w-full', label === 'right' ? 'items-center gap-3' : 'flex-col gap-2', floating && (label === 'top-floating' ? 'pt-12' : 'pb-12'), className)}>
       <div
         role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v)} aria-valuetext={text}
         className={cx('relative h-2 rounded-full bg-quaternary', label === 'right' ? 'min-w-0 flex-1' : 'w-full')} {...rest}

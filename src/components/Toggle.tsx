@@ -32,13 +32,13 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(function 
   // slim:    36×16 / 40×20 frame, a thin track and a 16 / 20px bordered knob that sits on it.
   const track = slim
     ? cx('rounded-full', md ? 'h-4 w-10' : 'h-3.5 w-9', trackFill)
-    : cx('rounded-full p-0.5', md ? 'h-6 w-11' : 'h-5 w-9', trackFill);
+    : cx('rounded-full', md ? 'h-6 w-11' : 'h-5 w-9', trackFill);
   const knob = cx(
     'block rounded-full transition-transform duration-150 ease-out',
     md ? 'size-5' : 'size-4',
-    slim ? cx('absolute left-0 top-1/2 border shadow-xs', md ? '-mt-2.5' : '-mt-2', on ? 'border-(--tb-bg-brand-solid)' : 'border-toggle-border') : 'shadow-sm',
+    slim ? cx('absolute left-0 top-1/2 border shadow-xs -translate-y-1/2', on ? 'border-(--tb-bg-brand-solid)' : 'border-toggle-border') : cx('shadow-sm', !on && 'translate-x-0.5'),
     disabled ? 'bg-toggle-button-fg_disabled' : 'bg-fg-white',
-    on && (slim ? 'translate-x-5' : md ? 'translate-x-5' : 'translate-x-4'),
+    on && (slim ? 'translate-x-5' : md ? 'translate-x-5.5' : 'translate-x-4.5'),
   );
 
   const button = (

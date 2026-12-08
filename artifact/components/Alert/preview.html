@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Alert — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-stack',style:{maxWidth:560}}, h(T.Alert,{tone:'success',title:'Visit report saved',onDismiss:function(){}},'Fatima Zahra Alaoui will get a copy by SMS.'), h(T.Alert,{tone:'warning',title:'3 parcels below 20% irrigation',actions:h(T.Button,{hierarchy:'link-color',size:'sm'},'View parcels')},'Plan a visit before Friday.'), h(T.Alert,{tone:'error',title:'Sync failed'},'Check the connection, then try again.')));
+</script>
+</body>
+</html>

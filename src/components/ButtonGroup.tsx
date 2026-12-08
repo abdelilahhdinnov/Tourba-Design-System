@@ -42,9 +42,9 @@ export function ButtonGroup({ items, value, defaultValue = null, onChange, size 
             aria-pressed={active} aria-label={it['aria-label']}
             onClick={() => setCurrent(it.value)}
             className={cx(
-              'group inline-flex items-center justify-center gap-1.5 text-sm font-semibold transition-colors duration-100 ease-out',
+              'group inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors duration-100 ease-out',
               'focus-visible:focus-ring focus-visible:z-10 focus-visible:-outline-offset-2 disabled:cursor-not-allowed disabled:text-fg-disabled',
-              size === 'sm' ? (iconOnly ? 'size-9' : 'h-9 px-3.5') : iconOnly ? 'size-10' : 'h-10 px-4',
+              size === 'sm' ? (iconOnly ? 'size-9' : 'h-9 px-4') : iconOnly ? 'size-10' : 'h-10 px-4',
               active ? 'bg-active text-secondary_hover' : 'bg-primary text-secondary hover:bg-primary_hover hover:text-secondary_hover',
             )}
           >

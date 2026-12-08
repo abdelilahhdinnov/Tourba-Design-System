@@ -42,9 +42,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
     <Field id={inputId} label={label} hideLabel={hideLabel} required={required} tooltip={tooltip} hint={hint} error={error} disabled={disabled} className={className}>
       <div className={cx(controlBox.base, error ? controlBox.error : controlBox.ok, leadingText ? 'h-11 overflow-hidden' : controlBox.size[size], leadingText && size === 'sm' && 'h-10')}>
         {leadingText && (
-          <span className={cx('flex h-full items-center border-r border-primary text-md text-tertiary', size === 'sm' ? 'px-3' : 'px-3.5')}>{leadingText}</span>
+          <span className={cx('flex h-full items-center border-r border-primary text-md text-tertiary', size === 'sm' ? 'px-3' : 'px-4')}>{leadingText}</span>
         )}
-        <div className={cx('flex min-w-0 flex-1 items-center gap-2', leadingText && (size === 'sm' ? 'px-3' : 'px-3.5'))}>
+        <div className={cx('flex min-w-0 flex-1 items-center gap-2', leadingText && (size === 'sm' ? 'px-3' : 'px-4'))}>
           {Icon && <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-quaternary" />}
           <input
             ref={ref} id={inputId} disabled={disabled} required={required}

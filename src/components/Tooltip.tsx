@@ -64,7 +64,7 @@ export function Tooltip({ title, description, placement = 'top', arrow = true, d
           )}
         >
           <span className="block text-xs font-semibold text-white">{title}</span>
-          {description && <span className="mt-0.5 block text-xs font-medium text-tooltip-supporting-text">{description}</span>}
+          {description && <span className="mt-1 block text-xs font-medium text-tooltip-supporting-text">{description}</span>}
           {arrow && <span aria-hidden="true" className={cx('absolute size-2.5 rotate-45 rounded-[1px] bg-primary-solid', arrowPos[placement])} />}
         </span>
       )}

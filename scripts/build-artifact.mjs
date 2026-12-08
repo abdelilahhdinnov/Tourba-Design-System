@@ -12,34 +12,21 @@ mkdirSync(join(out, 'components'), { recursive: true });
 
 // ---- tokens.json in the page's list shape -------------------------------------------------
 const t = JSON.parse(readFileSync(join(repo, 'tokens/tokens.json'), 'utf8'));
-const alias = (ref) => {
+// The page lists only the tokens people use (semantic, utility, logo), as hex. Primitives stay in the repo.
+const hex = (ref) => {
   const m = /^\{(.+)\}$/.exec(ref);
-  return m ? `{${m[1].replace('.', '-')}}` : ref.toLowerCase();
+  if (!m) return ref.toLowerCase();
+  const [scale, step] = m[1].split('.');
+  const v = step === undefined ? t.primitives[scale] : t.primitives[scale][step];
+  return v.toLowerCase();
 };
-const primUsage = {
-  gray: 'Neutral primitive (light mode). Reach for the semantic text-/bg-/border- tokens in UI.',
-  brand: 'Tourba green primitive. Brand/500 #158053 is the primary button; use semantic brand tokens elsewhere.',
-  error: 'Error primitive. Used through error semantic tokens.', warning: 'Warning primitive. Used through warning semantic tokens.',
-  success: 'Success primitive. Used through success semantic tokens.',
-};
-const colors = [];
-for (const [scale, v] of Object.entries(t.primitives)) {
-  if (typeof v === 'string') {
-    colors.push({ name: scale, value: v.toLowerCase(), usage: scale.startsWith('logo-') ? 'Logo colour only. Never in UI.' : 'Primitive.' });
-  } else {
-    for (const [step, hex] of Object.entries(v)) colors.push({ name: `${scale}-${step}`, value: hex.toLowerCase(), usage: primUsage[scale] ?? `${scale} primitive. Used through the utility-${scale}-* tokens.` });
-  }
-}
 const c = t.color;
-for (const x of [...c.text, ...c.border, ...c.fg, ...c.bg, ...c.component]) {
-  if (colors.some((y) => y.name === x.name)) continue; // logo-soil / logo-leaf are already primitives
-  colors.push({ name: x.name, value: alias(x.value), usage: x.usage ?? '' });
-}
+const colors = [];
+for (const x of [...c.text, ...c.border, ...c.fg, ...c.bg, ...c.component]) colors.push({ name: x.name, value: hex(x.value), usage: x.usage ?? '' });
 for (const [hue, scale] of Object.entries(c.utility.hues)) {
-  for (const step of c.utility.steps) {
-    colors.push({ name: `utility-${hue}-${step}`, value: `{${scale}-${step}}`, usage: c.utility.usage });
-  }
+  for (const step of c.utility.steps) colors.push({ name: `utility-${hue}-${step}`, value: t.primitives[scale][step].toLowerCase(), usage: c.utility.usage });
 }
+for (const k of ['logo-soil', 'logo-leaf']) colors.push({ name: k, value: t.primitives[k].toLowerCase(), usage: 'Logo colour only. Never in UI.' });
 const sizes = t.type.sizes;
 const style = (s, weight) => ({ name: s.name, fontSize: s.size, lineHeight: s.lineHeight, fontWeight: weight, ...(s.letterSpacing ? { letterSpacing: s.letterSpacing } : {}), usage: s.usage ?? `Figma "${s.figma}". Class text-${s.name}.` });
 const pageTokens = {
@@ -54,8 +41,8 @@ const pageTokens = {
       { name: 'Text', family: 'sans', styles: sizes.filter((s) => !s.name.startsWith('display')).map((s) => style(s, 400)) },
     ],
   },
-  spacing: { note: t.spacing.usage, tokens: Object.entries(t.spacing.figma).map(([k, v]) => ({ name: `spacing-${k}`, value: `${v}px`, usage: `Tailwind ${v / 4} (e.g. p-${v / 4}, gap-${v / 4}).` })) },
-  radius: { tokens: Object.entries(t.radius).map(([k, v]) => ({ name: `radius-${k}`, value: v, usage: `rounded-${k}` })) },
+  spacing: { note: t.spacing.usage, tokens: Object.entries(t.spacing.tokens).map(([k, v]) => ({ name: k, value: v.value, usage: `${v.usage} Tailwind ${k.slice(6)} (p-${k.slice(6)}, gap-${k.slice(6)}).` })) },
+  radius: { tokens: Object.entries(t.radius).map(([k, v]) => ({ name: `radius-${k}`, value: v.value, usage: `${v.usage} rounded-${k}` })) },
   shadow: { tokens: Object.entries(t.shadow).map(([k, v]) => ({ name: `shadow-${k}`, value: v, usage: `shadow-${k}` })) },
   width: { tokens: Object.entries(t.width).map(([k, v]) => ({ name: `width-${k}`, value: v, usage: `max-w-${k}` })) },
   blur: { tokens: Object.entries(t.blur).map(([k, v]) => ({ name: `blur-${k}`, value: v, usage: `backdrop-blur-${k}` })) },
@@ -68,9 +55,9 @@ cpSync(join(repo, 'artifact/components'), join(out, 'components'), { recursive: 
 if (existsSync(join(repo, 'artifact/assets'))) cpSync(join(repo, 'artifact/assets'), join(out, 'assets'), { recursive: true });
 
 // ---- bundle.js: one classic script assigning window.Tourba, React from window -------------
-const names = ['Button', 'ButtonGroup', 'ButtonUtility', 'CloseButton', 'Dropdown', 'Input', 'Textarea', 'Select',
-  'VerificationCodeInput', 'Checkbox', 'RadioGroup', 'Toggle', 'Slider', 'Badge', 'Tag', 'Avatar', 'FeaturedIcon',
-  'Tooltip', 'ProgressBar', 'ProgressCircle', 'VideoPlayer', 'Logo'];
+const names = ['Sidebar', 'Tabs', 'Button', 'ButtonGroup', 'ButtonUtility', 'CloseButton', 'Dropdown', 'Input', 'Textarea', 'Select',
+  'VerificationCodeInput', 'Checkbox', 'RadioGroup', 'Toggle', 'Slider', 'Card', 'Stat', 'Table', 'Badge', 'Tag', 'Avatar',
+  'FeaturedIcon', 'Tooltip', 'Alert', 'Modal', 'ProgressBar', 'ProgressCircle', 'VideoPlayer', 'Logo'];
 const res = await build({
   entryPoints: [join(repo, 'scripts/artifact/entry.ts')], bundle: true, write: false, format: 'iife',
   globalName: '__Tourba', minify: true, target: 'es2019',

@@ -10,6 +10,15 @@ Write new entries under **Unreleased**. `npm run release` moves them under the n
 
 ## Unreleased
 
+### Added
+- Components: `Sidebar` (app navigation, collapsible), `Card`, `Stat` (KPI with trend), `Table` (sortable columns, toolbar, footer, row click), `Tabs` (button and underline styles), `Alert`, `Modal` (focus trap, Escape, focus restore).
+
+### Changed (breaking)
+- Radius is now five values: `rounded-sm` 4, `rounded-md` 8, `rounded-lg` 16, `rounded-xl` 24, `rounded-full`. `rounded-xxs`, `rounded-xs`, `rounded-2xl`, `rounded-3xl` and `rounded-4xl` are gone. Cards move from `rounded-xl` to `rounded-lg`, modals from `rounded-2xl` to `rounded-xl`.
+- Spacing (padding, margin, gap) uses only steps 1, 2, 3, 4, 6, 8, 12, 20. Replace `p-5` with `p-6`, `gap-1.5` with `gap-2`, `px-2.5` with `px-3`, `px-3.5` with `px-4`, `p-10` with `p-12`, `p-16` with `p-20`.
+- Colours are reduced to what the components use: 78 semantic and 42 utility colours. Utility hues are gray, brand, error, warning, success, blue and orange, steps 50, 100, 200, 400, 500, 700. Removed: gray-blue, blue-light, indigo, purple, pink, unused semantic tokens (such as `bg-brand-primary`, `border-tertiary`) and unused primitive steps.
+- `Badge` colours are gray, brand, error, warning, success, blue and orange.
+
 ## 0.1.0 (2026-12-08)
 
 ### Added

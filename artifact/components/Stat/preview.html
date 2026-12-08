@@ -1,0 +1,12 @@
+<!-- @dsCard group="Data" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Stat — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row',style:{gap:48,alignItems:'flex-start'}}, h(T.Stat,{label:'Parcels tracked',value:'248',delta:'12%',trend:'up',caption:'vs last month'}), h(T.Stat,{label:'Average irrigation',value:'61%',delta:'3%',trend:'down',caption:'vs plan'}), h(T.Stat,{label:'Open alerts',value:'7',delta:'2',trend:'up',invert:true,icon:I.AlertCircle})));
+</script>
+</body>
+</html>

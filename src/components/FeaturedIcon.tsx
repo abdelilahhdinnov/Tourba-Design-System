@@ -15,7 +15,7 @@ export interface FeaturedIconProps extends React.HTMLAttributes<HTMLSpanElement>
 
 const box = { sm: 'size-8', md: 'size-10', lg: 'size-12', xl: 'size-14' };
 const iconSize = { sm: 'size-4', md: 'size-5', lg: 'size-6', xl: 'size-7' };
-const squareRadius = { sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' };
+const squareRadius = { sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-md', xl: 'rounded-lg' };
 
 const light: Record<FeaturedIconColor, string> = {
   brand: 'bg-brand-secondary text-featured-icon-light-fg-brand',

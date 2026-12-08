@@ -31,9 +31,9 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
 
 const sizes: Record<ButtonSize, { box: string; iconOnly: string }> = {
   sm: { box: 'h-9 px-3 gap-1 text-sm', iconOnly: 'size-9' },
-  md: { box: 'h-10 px-3.5 gap-1 text-sm', iconOnly: 'size-10' },
-  lg: { box: 'h-11 px-4 gap-1.5 text-md', iconOnly: 'size-11' },
-  xl: { box: 'h-12 px-4.5 gap-1.5 text-md', iconOnly: 'size-12' },
+  md: { box: 'h-10 px-4 gap-1 text-sm', iconOnly: 'size-10' },
+  lg: { box: 'h-11 px-4 gap-2 text-md', iconOnly: 'size-11' },
+  xl: { box: 'h-12 px-4 gap-2 text-md', iconOnly: 'size-12' },
 };
 
 const look: Record<ButtonHierarchy, string> = {
@@ -96,7 +96,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   const content = (
     <>
       {loading ? <Spinner className={cx('size-5', iconTone[hierarchy])} /> : Leading && <Leading aria-hidden="true" className={iconClass} />}
-      {label != null && label !== false && <span className={isLink ? undefined : 'px-0.5'}>{label}</span>}
+      {label != null && label !== false && <span className={isLink ? undefined : 'px-1'}>{label}</span>}
       {!loading && Trailing && <Trailing aria-hidden="true" className={iconClass} />}
     </>
   );

@@ -91,9 +91,9 @@ export function Dropdown({
     triggerEl = (
       <button
         {...triggerProps}
-        className="group inline-flex h-10 items-center gap-1 rounded-md border border-primary bg-primary px-3.5 text-sm font-semibold text-secondary shadow-xs-skeuomorphic transition-colors hover:bg-primary_hover hover:text-secondary_hover focus-visible:focus-ring"
+        className="group inline-flex h-10 items-center gap-1 rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-secondary shadow-xs-skeuomorphic transition-colors hover:bg-primary_hover hover:text-secondary_hover focus-visible:focus-ring"
       >
-        <span className="px-0.5">{label}</span>
+        <span className="px-1">{label}</span>
         <ChevronDown aria-hidden="true" className={cx('size-5 text-fg-quaternary transition-transform duration-150', open && 'rotate-180')} />
       </button>
     );
@@ -118,7 +118,7 @@ export function Dropdown({
               const Icon = it.icon;
               const ItemTag = (it.href ? 'a' : 'div') as 'a';
               return (
-                <div key={idx} className="px-1.5 py-px">
+                <div key={idx} className="px-2 py-px">
                   <ItemTag
                     role="menuitem" tabIndex={-1} href={it.href}
                     aria-disabled={it.disabled || undefined}
@@ -131,7 +131,7 @@ export function Dropdown({
                       if ((e.key === 'Enter' || e.key === ' ') && !it.href) { e.preventDefault(); if (!it.disabled) { it.onSelect?.(); close(); } }
                     }}
                     className={cx(
-                      'group flex cursor-pointer items-center gap-3 rounded-sm px-2.5 py-2 text-sm font-semibold outline-none transition-colors',
+                      'group flex cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-sm font-semibold outline-none transition-colors',
                       'hover:bg-primary_hover focus:bg-primary_hover',
                       it.destructive ? 'text-error-primary' : 'text-secondary',
                       it.disabled && 'cursor-not-allowed opacity-50 hover:bg-transparent',
@@ -142,7 +142,7 @@ export function Dropdown({
                       <span className="truncate">{it.label}</span>
                     </span>
                     {it.shortcut && (
-                      <kbd className="rounded-xs border border-secondary px-1 py-px font-sans text-xs font-medium text-quaternary">{it.shortcut}</kbd>
+                      <kbd className="rounded-sm border border-secondary px-1 py-px font-sans text-xs font-medium text-quaternary">{it.shortcut}</kbd>
                     )}
                   </ItemTag>
                 </div>

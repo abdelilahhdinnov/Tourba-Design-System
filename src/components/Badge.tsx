@@ -4,7 +4,7 @@ import { cx, type IconComponent } from '../utils';
 
 export type BadgeColor =
   | 'gray' | 'brand' | 'error' | 'warning' | 'success'
-  | 'gray-blue' | 'blue-light' | 'blue' | 'indigo' | 'purple' | 'pink' | 'orange';
+  | 'blue' | 'orange';
 
 // Every class written out in full so Tailwind can see it.
 export const badgeColors: Record<BadgeColor, { tint: string; dot: string; remove: string }> = {
@@ -13,12 +13,7 @@ export const badgeColors: Record<BadgeColor, { tint: string; dot: string; remove
   error: { tint: 'bg-utility-error-50 border-utility-error-200 text-utility-error-700', dot: 'bg-utility-error-500', remove: 'text-utility-error-400 hover:bg-utility-error-100 hover:text-utility-error-500' },
   warning: { tint: 'bg-utility-warning-50 border-utility-warning-200 text-utility-warning-700', dot: 'bg-utility-warning-500', remove: 'text-utility-warning-400 hover:bg-utility-warning-100 hover:text-utility-warning-500' },
   success: { tint: 'bg-utility-success-50 border-utility-success-200 text-utility-success-700', dot: 'bg-utility-success-500', remove: 'text-utility-success-400 hover:bg-utility-success-100 hover:text-utility-success-500' },
-  'gray-blue': { tint: 'bg-utility-gray-blue-50 border-utility-gray-blue-200 text-utility-gray-blue-700', dot: 'bg-utility-gray-blue-500', remove: 'text-utility-gray-blue-400 hover:bg-utility-gray-blue-100 hover:text-utility-gray-blue-500' },
-  'blue-light': { tint: 'bg-utility-blue-light-50 border-utility-blue-light-200 text-utility-blue-light-700', dot: 'bg-utility-blue-light-500', remove: 'text-utility-blue-light-400 hover:bg-utility-blue-light-100 hover:text-utility-blue-light-500' },
   blue: { tint: 'bg-utility-blue-50 border-utility-blue-200 text-utility-blue-700', dot: 'bg-utility-blue-500', remove: 'text-utility-blue-400 hover:bg-utility-blue-100 hover:text-utility-blue-500' },
-  indigo: { tint: 'bg-utility-indigo-50 border-utility-indigo-200 text-utility-indigo-700', dot: 'bg-utility-indigo-500', remove: 'text-utility-indigo-400 hover:bg-utility-indigo-100 hover:text-utility-indigo-500' },
-  purple: { tint: 'bg-utility-purple-50 border-utility-purple-200 text-utility-purple-700', dot: 'bg-utility-purple-500', remove: 'text-utility-purple-400 hover:bg-utility-purple-100 hover:text-utility-purple-500' },
-  pink: { tint: 'bg-utility-pink-50 border-utility-pink-200 text-utility-pink-700', dot: 'bg-utility-pink-500', remove: 'text-utility-pink-400 hover:bg-utility-pink-100 hover:text-utility-pink-500' },
   orange: { tint: 'bg-utility-orange-50 border-utility-orange-200 text-utility-orange-700', dot: 'bg-utility-orange-500', remove: 'text-utility-orange-400 hover:bg-utility-orange-100 hover:text-utility-orange-500' },
 };
 
@@ -42,9 +37,9 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const sizeBox = {
-  sm: { pill: 'h-5.5 px-2 text-xs', badge: 'h-5.5 px-1.5 text-xs', lead: 'pl-1.5', trail: 'pr-1', gap: 'gap-1' },
-  md: { pill: 'h-6 px-2.5 text-sm', badge: 'h-6 px-2 text-sm', lead: 'pl-2', trail: 'pr-1', gap: 'gap-1.5' },
-  lg: { pill: 'h-7 px-3 text-sm', badge: 'h-7 px-2.5 text-sm', lead: 'pl-2.5', trail: 'pr-1.5', gap: 'gap-1.5' },
+  sm: { pill: 'h-5.5 px-2 text-xs', badge: 'h-5.5 px-2 text-xs', lead: 'pl-2', trail: 'pr-1', gap: 'gap-1' },
+  md: { pill: 'h-6 px-3 text-sm', badge: 'h-6 px-2 text-sm', lead: 'pl-2', trail: 'pr-1', gap: 'gap-2' },
+  lg: { pill: 'h-7 px-3 text-sm', badge: 'h-7 px-3 text-sm', lead: 'pl-3', trail: 'pr-2', gap: 'gap-2' },
 };
 
 /** Status and category label (Figma "Badge"). */
@@ -108,12 +103,12 @@ export function BadgeGroup({ badge, align = 'leading', color = 'brand', type = '
   const inner = (
     <span
       className={cx(
-        'inline-flex items-center rounded-full border px-2.5 font-medium',
+        'inline-flex items-center rounded-full border px-3 font-medium',
         size === 'lg' ? 'h-7' : 'h-6',
         type === 'modern' ? 'bg-primary border-primary text-secondary shadow-xs' : cx(c.tint, 'bg-primary'),
       )}
     >
-      {type === 'modern' && <span aria-hidden="true" className={cx('mr-1.5 size-1.5 rounded-full', c.dot)} />}
+      {type === 'modern' && <span aria-hidden="true" className={cx('mr-2 size-1.5 rounded-full', c.dot)} />}
       {badge}
     </span>
   );
@@ -123,7 +118,7 @@ export function BadgeGroup({ badge, align = 'leading', color = 'brand', type = '
       className={cx(
         'group inline-flex items-center gap-2 rounded-full border p-1 font-medium transition-colors',
         size === 'lg' ? 'text-sm' : 'text-xs',
-        align === 'leading' ? 'pr-2.5' : 'pl-3',
+        align === 'leading' ? 'pr-3' : 'pl-3',
         type === 'modern' ? 'bg-primary border-primary text-secondary shadow-xs hover:bg-primary_hover' : c.tint,
         href && 'focus-visible:focus-ring',
         className,

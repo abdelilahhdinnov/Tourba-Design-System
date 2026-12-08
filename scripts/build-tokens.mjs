@@ -59,7 +59,7 @@ L.push('  --color-*: initial;');
 L.push('  --color-white: #ffffff;', '  --color-black: #000000;', '  --color-transparent: transparent;', '  --color-current: currentColor;');
 L.push(`  --spacing: ${t.spacing.base};`);
 L.push('  --radius-*: initial;');
-for (const [k, v] of Object.entries(t.radius)) L.push(`  --radius-${k}: ${v};`);
+for (const [k, v] of Object.entries(t.radius)) L.push(`  --radius-${k}: ${v.value};`);
 L.push('  --container-*: initial;');
 for (const [k, v] of Object.entries(t.width)) L.push(`  --container-${k}: ${v};`);
 L.push('  --blur-*: initial;');

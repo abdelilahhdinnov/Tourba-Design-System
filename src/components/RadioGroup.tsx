@@ -58,7 +58,7 @@ export function RadioGroup({
             <label
               key={it.value}
               className={cx(
-                'relative flex flex-1 cursor-pointer items-start gap-3 rounded-xl border bg-primary p-4 transition-[border-color,box-shadow] duration-100',
+                'relative flex flex-1 cursor-pointer items-start gap-3 rounded-lg border bg-primary p-4 transition-[border-color,box-shadow] duration-100',
                 selected ? 'border-brand ring-1 ring-brand' : 'border-secondary hover:border-primary',
                 'has-[:focus-visible]:focus-ring',
                 it.disabled && 'cursor-not-allowed opacity-50',

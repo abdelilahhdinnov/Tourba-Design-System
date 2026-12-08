@@ -22,8 +22,8 @@ export interface TagProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'o
 
 const sizes = {
   sm: 'h-6 px-2 gap-1 text-xs',
-  md: 'h-6 px-2 gap-1.5 text-sm',
-  lg: 'h-7 px-2.5 gap-1.5 text-sm',
+  md: 'h-6 px-2 gap-2 text-sm',
+  lg: 'h-7 px-3 gap-2 text-sm',
 };
 
 /** Neutral, removable or selectable label for filters and multi-selects (Figma "Tag"). */
@@ -47,7 +47,7 @@ export function Tag({
           aria-label={label ? `Select ${label}` : 'Select'}
           onClick={() => onCheckedChange?.(!checked)}
           className={cx(
-            'inline-flex shrink-0 items-center justify-center rounded-xs border transition-colors focus-visible:focus-ring',
+            'inline-flex shrink-0 items-center justify-center rounded-sm border transition-colors focus-visible:focus-ring',
             size === 'sm' ? 'size-3.5' : 'size-4',
             checked ? 'bg-brand-solid border-transparent text-fg-white' : 'bg-primary border-primary hover:border-brand',
           )}
@@ -59,13 +59,13 @@ export function Tag({
       {image && <img src={image} alt="" className="size-4 shrink-0 rounded-full object-cover" />}
       {children}
       {count !== undefined && (
-        <span className="rounded-xs bg-tertiary px-1.25 text-xs font-medium text-secondary">{count}</span>
+        <span className="rounded-sm bg-tertiary px-1 text-xs font-medium text-secondary">{count}</span>
       )}
       {onRemove && (
         <button
           type="button" disabled={disabled} onClick={onRemove}
           aria-label={removeLabel ?? (label ? `Remove ${label}` : 'Remove')}
-          className="inline-flex size-4 shrink-0 items-center justify-center rounded-xs text-fg-quaternary transition-colors hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:focus-ring"
+          className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm text-fg-quaternary transition-colors hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:focus-ring"
         >
           <XClose aria-hidden="true" className="size-3" />
         </button>

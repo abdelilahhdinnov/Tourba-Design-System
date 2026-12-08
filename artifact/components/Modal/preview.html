@@ -1,0 +1,16 @@
+<!-- @dsCard group="Feedback" height=380 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Modal — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  function Demo(){ var s=React.useState(true), open=s[0], set=s[1];
+  return h('div',{className:'tb-row'}, h(T.Button,{hierarchy:'secondary',destructive:true,iconLeading:I.Trash01,onClick:function(){set(true)}},'Delete parcel'),
+    h(T.Modal,{open:open,onClose:function(){set(false)},size:'sm',icon:I.AlertCircle,iconColor:'error',title:'Delete parcel P-1042?',description:'Its visits and irrigation history will be deleted. This cannot be undone.',
+      footer:[h(T.Button,{key:'c',hierarchy:'secondary',onClick:function(){set(false)}},'Cancel'),h(T.Button,{key:'d',destructive:true,onClick:function(){set(false)}},'Delete')]})); }
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

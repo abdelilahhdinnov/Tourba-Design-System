@@ -39,7 +39,7 @@ export function VerificationCodeInput({
   const focus = (i: number) => refs.current[Math.max(0, Math.min(digits - 1, i))]?.focus();
 
   return (
-    <div className={cx('flex flex-col gap-1.5', className)}>
+    <div className={cx('flex flex-col gap-2', className)}>
       <span id={`${groupId}-label`} className="text-sm font-medium text-secondary">{label}</span>
       <div role="group" aria-labelledby={`${groupId}-label`} className={cx('flex', size === 'sm' ? 'gap-2' : 'gap-3')}>
         {Array.from({ length: digits }, (_, i) => (
@@ -73,7 +73,7 @@ export function VerificationCodeInput({
                 focus(pasted.length);
               }}
               className={cx(
-                'rounded-lg border bg-primary text-center font-medium text-brand-tertiary shadow-xs outline-none',
+                'rounded-md border bg-primary text-center font-medium text-brand-tertiary shadow-xs outline-none',
                 'placeholder:text-placeholder_subtle transition-[border-color,box-shadow] duration-100 focus:ring-1',
                 error ? 'border-error_subtle focus:border-error focus:ring-error' : 'border-primary focus:border-brand focus:ring-brand',
                 'disabled:cursor-not-allowed disabled:bg-disabled_subtle disabled:border-disabled',

@@ -11,10 +11,12 @@ Every Tourba interface uses the `@tourba/design-system` package. Its tokens, Tai
 
 1. Check the project is wired up (see Setup). If it isn't, set it up first.
 2. Prefer an existing component. Read its props in `node_modules/@tourba/design-system/dist/components/*.d.ts`.
+   - **Layout and navigation:** `Sidebar` (app navigation), `Card`, `Tabs`
    - **Actions:** `Button`, `ButtonGroup`, `ButtonUtility` (icon button with tooltip), `CloseButton`, `Dropdown` (action menu)
    - **Forms:** `Input`, `Textarea`, `Select`, `VerificationCodeInput`, `Checkbox`, `Radio`, `RadioGroup` (list or cards), `Toggle`, `Slider`, `Field` (label + hint wrapper for custom controls)
+   - **Data:** `Table`, `Stat`
    - **Display:** `Badge`, `BadgeGroup`, `Tag`, `Avatar`, `AvatarLabelGroup`, `AvatarGroup`, `FeaturedIcon`, `Dot`, `Tooltip`, `HelpIcon`
-   - **Feedback:** `ProgressBar`, `ProgressCircle`, `Spinner`
+   - **Feedback and overlays:** `Alert`, `Modal`, `ProgressBar`, `ProgressCircle`, `Spinner`
    - **Media and brand:** `VideoPlayer`, `Logo`
 3. Icons come from `@untitledui/icons` (the set used in Figma): `import { Plus, SearchLg, Users01 } from '@untitledui/icons'`. Pass the component itself to `icon`, `iconLeading` or `iconTrailing` props. Use 20px in buttons and inputs, 16px in badges and tags.
 4. If nothing fits, compose from Tailwind utilities that use Tourba tokens only (below). If the new pattern is reusable, add it to the design-system repo rather than to the app.
@@ -42,19 +44,19 @@ In `index.html`, load Inter at weights 400, 500, 600 and 700 from Google Fonts (
 - **No raw values.** No hex/rgb colours, no `text-[15px]`, no `rounded-[10px]`, no arbitrary shadows. Tailwind's default palette, type scale, radii and shadows are switched off on purpose, so `bg-green-600` or `text-gray-500` won't exist.
 - **Colours** are semantic and come in four families, each with its own prefix:
   - Text: `text-primary` (headings, values), `text-secondary` (labels, body in controls), `text-tertiary` (supporting text), `text-quaternary`, `text-placeholder`, `text-disabled`, `text-brand-secondary` (links), `text-error-primary`, `text-warning-primary`, `text-success-primary`, `text-white`
-  - Backgrounds: `bg-primary` (page and cards), `bg-secondary` (page bands, table headers), `bg-tertiary`, `bg-active`, `bg-primary_hover`, `bg-brand-solid` (brand fills), `bg-brand-primary` / `bg-brand-secondary` (tints), `bg-error-*`, `bg-warning-*`, `bg-success-*`, `bg-overlay` (modal scrim)
-  - Borders: `border-primary` (controls), `border-secondary` (cards, dividers), `border-tertiary`, `border-brand` (focus/selected), `border-error`
-  - Icons (foreground): `text-fg-quaternary` (default icon grey), `text-fg-tertiary`, `text-fg-brand-primary`, `text-fg-error-secondary`, `text-fg-success-secondary` ... `fg-*` also works with `bg-` for small marks such as dots and bars.
-  - Hue accents (charts, avatars, tags): `bg-utility-<hue>-<50…700>`, `text-utility-<hue>-700`, hues `gray brand error warning success gray-blue blue-light blue indigo purple pink orange`.
-  - `_hover`, `_alt`, `_subtle` and `_on-brand` are part of the token name, as in Figma: `hover:bg-primary_hover`, `text-secondary_on-brand`.
+  - Backgrounds: `bg-primary` (page and cards), `bg-secondary` (page bands, table headers), `bg-tertiary`, `bg-active`, `bg-primary_hover`, `bg-brand-solid` (brand fills), `bg-brand-primary_alt` / `bg-brand-secondary` (tints), `bg-error-*`, `bg-warning-*`, `bg-success-*`, `bg-overlay` (modal scrim)
+  - Borders: `border-primary` (controls), `border-secondary` (cards, dividers), `border-brand` (focus/selected), `border-error`
+  - Icons (foreground): `text-fg-quaternary` (default icon grey), `text-fg-secondary`, `text-fg-brand-primary`, `text-fg-error-secondary`, `text-fg-success-secondary` ... `fg-*` also works with `bg-` for small marks such as dots and bars.
+  - Hue accents (charts, avatars, tags): `bg-utility-<hue>-<50…700>`, `text-utility-<hue>-700`, hues `gray brand error warning success blue orange`, steps 50, 100, 200, 400, 500, 700. Nothing else exists: the colour set is kept to what the components use.
+  - `_hover`, `_alt` and `_subtle` are part of the token name, as in Figma: `hover:bg-primary_hover`, `bg-secondary_subtle`.
 - **Brand green** (`#158053`, Brand/500) is the primary button and nothing else that size. For brand text and icons use `text-brand-secondary` / `text-fg-brand-primary`, which are tuned for contrast on white.
 - **Logo colours** `logo-soil` (#946832) and `logo-leaf` (#68AD44) belong to the logo. Don't use them in UI.
 - **Type:** Inter only. Sizes are `text-xs` 12, `text-sm` 14 (default UI), `text-md` 16, `text-lg` 18, `text-xl` 20, `text-display-xs` 24, `text-display-sm` 30, `text-display-md` 36, `text-display-lg` 48, `text-display-xl` 60, `text-display-2xl` 72. Each sets its line height. Weights: `font-regular`, `font-medium`, `font-semibold`, `font-bold`. Page titles are `text-display-xs font-semibold text-primary`; section titles `text-lg font-semibold`; supporting text `text-sm text-tertiary`.
-- **Spacing:** 4px grid (`p-6` = 24px). Cards `p-5` or `p-6`, form gaps `gap-4` to `gap-5`, page padding `px-8 py-8` on desktop, `px-4` on mobile.
-- **Shape:** `rounded-md` (8px) for buttons, inputs, menus and tooltips; `rounded-xl` (12px) for cards and video; `rounded-2xl` for modals; `rounded-full` for badges, avatars, toggles; `rounded-sm` for tags and checkboxes.
+- **Spacing:** padding, margin and gap use only steps `1` 4px, `2` 8px, `3` 12px, `4` 16px, `6` 24px, `8` 32px, `12` 48px, `20` 80px (`p-6`, `gap-4`, `mt-2`). No `p-5`, `gap-1.5`, `px-3.5`. Cards `p-6`, gaps between cards `gap-6`, form fields `gap-4`, page padding `px-8 py-8` (desktop) or `px-4` (mobile). Sizes (`h-10`, `size-5`, `w-72`) are not spacing and may use any step.
+- **Shape:** five radii only. `rounded-sm` 4px (tags, checkboxes), `rounded-md` 8px (buttons, inputs, menus, tooltips, sidebar items), `rounded-lg` 16px (cards, tables, video), `rounded-xl` 24px (modals), `rounded-full` (badges, avatars, toggles).
 - **Elevation:** `shadow-xs` on inputs and secondary buttons (`shadow-xs-skeuomorphic`), `shadow-sm` on cards if needed, `shadow-lg` on menus and tooltips, `shadow-xl` on modals.
 - **One primary `Button` per view.** Secondary actions are `hierarchy="secondary"`, toolbar actions `tertiary`, inline links `link-color`.
-- **App layout:** content on `bg-primary` with `max-w-container` (1280px) and `mx-auto`. Lists of records are tables built from `border-secondary` rows with a `bg-secondary` header; choices from a list are `Select`; actions on a row are a `Dropdown` with `trigger="icon"`.
+- **App layout:** `Sidebar` on the left, the page on `bg-secondary` with content in `max-w-container` (1280px), `mx-auto px-8 py-8`. Page title `text-display-xs`, then KPI `Stat`s in `Card`s, then `Tabs` and a `Table`. Lists of records are `Table`; choices from a list are `Select`; actions on a row are a `Dropdown` with `trigger="icon"`; confirmations are `Modal`; page messages are `Alert`.
 - **Light only:** Tourba has no dark theme. Don't add `dark:` classes, a theme toggle or `prefers-color-scheme` styles.
 - **Motion:** components animate themselves. For custom elements use only `animate-tb-fade-in`, `animate-tb-fade-out`, `animate-tb-scale-in`, `animate-tb-slide-down`, `animate-tb-slide-up`, `animate-tb-spin`, and `transition` with the default duration. No animation libraries. Reduced motion is handled globally.
 - **Accessibility:** visible labels (or `aria-label` on icon-only buttons), `focus-visible:focus-ring` on custom interactive elements (`focus-ring-error` for invalid ones), never colour as the only signal, 44px touch targets on mobile.

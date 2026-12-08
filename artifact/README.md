@@ -8,7 +8,7 @@ Tourba is about land: soil, crops and the people who work them. Its interfaces s
 
 1. **Grey does the work, green decides.** Most of the screen is `bg-primary`, `bg-secondary` and the grey text tokens. Brand green (`button-primary-bg`, Brand/500 #158053) marks the one primary action per view.
 2. **Semantic tokens only.** Use `text-*`, `bg-*`, `border-*` and `fg-*` tokens, never primitives (`brand-500`, `gray-700`).
-3. **Calm containers.** 8px radius (`radius-md`) for controls, 12px (`radius-xl`) for cards, hairline `border-secondary` borders, and `shadow-xs` at most on resting surfaces.
+3. **Calm containers.** 8px radius (`radius-md`) for controls, 16px (`radius-lg`) for cards, hairline `border-secondary` borders, and `shadow-xs` at most on resting surfaces.
 4. **Data first.** Numbers are big (`display-sm`), tabular and labelled; tables are the default for records.
 5. **Accessible by default.** Text meets 4.5:1, every interactive element shows `focus-ring`, and status always has a word or icon, never colour alone.
 
@@ -25,13 +25,13 @@ All colours are semantic tokens; primitives exist only to feed them. Tourba is l
 | Role | Tokens | Rule |
 |---|---|---|
 | Text | `text-primary` (headings, values), `text-secondary` (labels, control text), `text-tertiary` (supporting text), `text-quaternary`, `text-placeholder`, `text-disabled` | Body copy is `text-tertiary` under a `text-primary` title. |
-| Brand text | `text-brand-primary`, `text-brand-secondary` (links), `text-brand-tertiary` | `text-brand-secondary` for links and brand accents in text. |
+| Brand text | `text-brand-secondary` (links), `text-brand-tertiary` | `text-brand-secondary` for links and brand accents in text. |
 | Backgrounds | `bg-primary` (page, cards), `bg-secondary` (bands, table headers), `bg-tertiary`, `bg-active`, `bg-primary_hover`, `bg-overlay` | `_hover`, `_alt`, `_subtle` suffixes are part of the name, as in Figma. |
-| Brand fills | `button-primary-bg` / `_hover` (the primary button), `bg-brand-solid`, `bg-brand-primary`, `bg-brand-secondary` | Big green fills are for the primary button and brand sections only. |
-| Borders | `border-primary` (controls, 3:1), `border-secondary` (cards, dividers), `border-tertiary`, `border-brand` (selected, focus), `border-error` | |
-| Icons | `fg-quaternary` (default icon grey), `fg-tertiary`, `fg-brand-primary`, `fg-success-secondary`, `fg-error-secondary` … | Used as `text-fg-*` for icons and `bg-fg-*` for dots and bars. |
+| Brand fills | `button-primary-bg` / `_hover` (the primary button), `bg-brand-solid`, `bg-brand-primary_alt`, `bg-brand-secondary` | Big green fills are for the primary button and brand sections only. |
+| Borders | `border-primary` (controls, 3:1), `border-secondary` (cards, dividers), `border-brand` (selected, focus), `border-error` | |
+| Icons | `fg-quaternary` (default icon grey), `fg-secondary`, `fg-brand-primary`, `fg-success-secondary`, `fg-error-secondary` … | Used as `text-fg-*` for icons and `bg-fg-*` for dots and bars. |
 | Status | `*-error-*`, `*-warning-*`, `*-success-*` | Always with an icon or a word. |
-| Categories | `utility-<hue>-50…700` for gray, brand, error, warning, success, gray-blue, blue-light, blue, indigo, purple, pink, orange | Badges and tags: 50 fill, 200 border, 700 text. Charts and dots: 500. |
+| Categories | `utility-<hue>-<50, 100, 200, 400, 500, 700>` for gray, brand, error, warning, success, blue, orange | Badges and tags: 50 fill, 200 border, 700 text. Charts and dots: 500. |
 | Logo | `logo-soil` #946832, `logo-leaf` #68AD44 | The logo's earth and leaf. Logo only, never UI. |
 | Focus | `focus-ring`, `focus-ring-error` | 2px outline, 2px offset. |
 
@@ -59,8 +59,8 @@ Weights are `regular` 400, `medium` 500 (labels), `semibold` 600 (titles, button
 
 ## Space, radius, elevation
 
-- **Spacing** is a 4px grid (Figma `spacing-xs` 4 … `spacing-11xl` 160; Tailwind `p-1` … `p-40`). Cards use 20–24px padding, form fields 16–20px gaps, pages `px-8 py-8` on desktop and `px-4` on mobile. Content width is `container` 1280px; long text stops at `paragraph` 720px.
-- **Radius:** `radius-sm` 6 for tags and checkboxes, `radius-md` 8 for buttons, inputs, menus and tooltips, `radius-xl` 12 for cards and media, `radius-2xl` 16 for modals, `radius-full` for badges, avatars and toggles.
+- **Spacing** uses eight steps only: `space-1` 4, `space-2` 8, `space-3` 12, `space-4` 16, `space-6` 24, `space-8` 32, `space-12` 48, `space-20` 80 (Tailwind `p-1` … `p-20`). Cards use 24px padding and 24px gaps, form fields 16px gaps, pages `px-8 py-8` on desktop and `px-4` on mobile. Content width is `container` 1280px; long text stops at `paragraph` 720px.
+- **Radius:** five values. `radius-sm` 4 for tags and checkboxes, `radius-md` 8 for buttons, inputs, menus and tooltips, `radius-lg` 16 for cards, tables and media, `radius-xl` 24 for modals, `radius-full` for badges, avatars and toggles.
 - **Elevation:** `shadow-xs` on inputs and cards, `shadow-xs-skeuomorphic` on secondary buttons, `shadow-lg` on menus and tooltips, `shadow-xl`–`3xl` on modals. Background blur (`blur-sm` … `blur-xl`) only on overlays.
 - **Motion:** quick and quiet, one ease-out curve (`cubic-bezier(.165,.84,.44,1)`), 100–250ms. Menus fade and scale in, hints slide down. Reduced motion is honoured everywhere.
 
@@ -86,10 +86,12 @@ Keep clear space of half the logo's height on every side, keep it at least 24px 
 
 Each has guidelines and a live preview on this page.
 
+- **Navigation:** `Sidebar`, `Tabs`
+- **Layout and data:** `Card`, `Stat`, `Table`
 - **Actions:** `Button`, `ButtonGroup`, `ButtonUtility`, `CloseButton`, `Dropdown`
 - **Forms:** `Input`, `Textarea`, `Select`, `VerificationCodeInput`, `Checkbox` (+ `Radio`), `RadioGroup`, `Toggle`, `Slider`
 - **Display:** `Badge` (+ `BadgeGroup`), `Tag`, `Avatar` (+ `AvatarLabelGroup`, `AvatarGroup`), `FeaturedIcon` (+ `Dot`), `Tooltip` (+ `HelpIcon`)
-- **Feedback:** `ProgressBar`, `ProgressCircle`, `Spinner`
+- **Feedback:** `Alert`, `Modal`, `ProgressBar`, `ProgressCircle`, `Spinner`
 - **Media and brand:** `VideoPlayer`, `Logo`
 
 ## Using it in code (React + Tailwind v4)

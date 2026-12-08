@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Card — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'tb-row',style:{alignItems:'stretch'}}, h(T.Card,{title:'Irrigation',description:'Last 30 days',actions:h(T.Badge,{color:'success',dot:true},'On track'),footer:h(T.Button,{hierarchy:'secondary',size:'sm'},'View report'),style:{width:320}}, h(T.ProgressBar,{value:61,'aria-label':'Irrigation'})), h(T.Card,{style:{width:260}}, h(T.Stat,{label:'Parcels tracked',value:'248',delta:'12%',trend:'up',icon:I.LayersThree01}))));
+</script>
+</body>
+</html>

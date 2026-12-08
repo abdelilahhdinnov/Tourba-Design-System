@@ -42,9 +42,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
   const icon = size === 'sm' ? 'size-3' : 'size-3.5';
   return (
     <label className={cx('inline-flex items-start', size === 'sm' ? 'gap-2' : 'gap-3', disabled ? 'cursor-not-allowed' : 'cursor-pointer', className)}>
-      <span className={cx('relative inline-flex', size === 'sm' ? 'mt-0.5' : 'mt-0.5')}>
+      <span className={cx('relative inline-flex', 'translate-y-0.5')}>
         <input ref={mergeRefs(ref, inner)} type="checkbox" disabled={disabled} className="peer absolute inset-0 m-0 opacity-0 cursor-[inherit]" {...rest} />
-        <span aria-hidden="true" className={cx(boxBase, size === 'sm' ? 'size-4 rounded-xs' : 'size-5 rounded-sm')}>
+        <span aria-hidden="true" className={cx(boxBase, size === 'sm' ? 'size-4 rounded-sm' : 'size-5 rounded-sm')}>
           <svg viewBox="0 0 14 14" fill="none" className={cx(icon, 'hidden text-fg-white [:checked:not(:indeterminate)+span>&]:block [:disabled+span>&]:text-fg-disabled_subtle')}>
             <path d="M11.667 3.5 5.25 9.917 2.333 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -67,7 +67,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Rad
 ) {
   return (
     <label className={cx('inline-flex items-start', size === 'sm' ? 'gap-2' : 'gap-3', disabled ? 'cursor-not-allowed' : 'cursor-pointer', className)}>
-      <span className="relative mt-0.5 inline-flex">
+      <span className="relative translate-y-0.5 inline-flex">
         <input ref={ref} type="radio" disabled={disabled} className="peer absolute inset-0 m-0 opacity-0 cursor-[inherit]" {...rest} />
         <span aria-hidden="true" className={cx(boxBase, 'rounded-full', size === 'sm' ? 'size-4' : 'size-5')}>
           <span className={cx('hidden rounded-full bg-fg-white [:checked+span>&]:block [:disabled+span>&]:bg-fg-disabled_subtle', size === 'sm' ? 'size-1.5' : 'size-2')} />

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=600 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Sidebar — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, I = T.Icons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{height:580,display:'flex',background:'var(--tb-bg-secondary)'}}, h(T.Sidebar,{activeId:'parcels',header:h(T.Logo,{}),footer:h(T.AvatarLabelGroup,{size:'md',name:'Salma Ait Ouali',subtitle:'Coopérative Souss'}),sections:[{items:[{id:'home',label:'Dashboard',icon:I.HomeLine},{id:'parcels',label:'Parcels',icon:I.LayersThree01,badge:248},{id:'farmers',label:'Farmers',icon:I.Users01},{id:'visits',label:'Field visits',icon:I.Calendar,dot:true},{id:'reports',label:'Reports',icon:I.PieChart03}]},{title:'Support',items:[{id:'help',label:'Help center',icon:I.LifeBuoy01},{id:'settings',label:'Settings',icon:I.Settings01}]}]}), h(T.Sidebar,{collapsed:true,activeId:'parcels',header:h(T.Logo,{variant:'logomark',height:32}),sections:[{items:[{id:'home',label:'Dashboard',icon:I.HomeLine},{id:'parcels',label:'Parcels',icon:I.LayersThree01},{id:'farmers',label:'Farmers',icon:I.Users01},{id:'visits',label:'Field visits',icon:I.Calendar,dot:true}]}]})));
+</script>
+</body>
+</html>

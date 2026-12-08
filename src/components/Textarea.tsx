@@ -29,7 +29,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
         aria-invalid={error ? true : undefined}
         aria-describedby={error || hint ? `${inputId}-msg` : undefined}
         className={cx(
-          'w-full min-h-32 rounded-md border bg-primary px-3.5 py-3 text-md text-primary shadow-xs outline-none placeholder:text-placeholder',
+          'w-full min-h-32 rounded-md border bg-primary px-4 py-3 text-md text-primary shadow-xs outline-none placeholder:text-placeholder',
           'transition-[border-color,box-shadow] duration-100 ease-out focus:ring-1',
           error ? 'border-error_subtle focus:border-error focus:ring-error' : 'border-primary focus:border-brand focus:ring-brand',
           'disabled:cursor-not-allowed disabled:bg-disabled_subtle disabled:border-disabled disabled:text-disabled',
