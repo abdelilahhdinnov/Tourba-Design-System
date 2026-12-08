@@ -3,7 +3,7 @@
 // Moves the "Unreleased" changelog entries under the new version, bumps
 // package.json, builds, commits, tags vX.Y.Z and pushes main with the tag.
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 
 const sh = (cmd, opts = {}) => execSync(cmd, { encoding: 'utf8', stdio: opts.quiet ? 'pipe' : 'inherit', ...opts });
 const out = (cmd) => execSync(cmd, { encoding: 'utf8' }).trim();
@@ -54,7 +54,10 @@ for (const f of ['README.md', 'skills/tourba-ui/SKILL.md']) {
 sh('npm run build', { quiet: true });
 sh('git add -A');
 sh(`git commit -q -m "Release v${next}"`);
-sh(`git tag -a v${next} -m "v${next}\n\n${notes.replace(/"/g, '\\"')}"`);
+// Pass the notes through a file: backticks in them would otherwise run in the shell.
+const tagMsg = '.release-tag-msg';
+writeFileSync(tagMsg, `v${next}\n\n${notes}\n`);
+try { sh(`git tag -a v${next} -F ${tagMsg}`); } finally { unlinkSync(tagMsg); }
 sh(`git push -q origin main v${next}`);
 
 console.log(`\n✔ Released v${next} and pushed the tag.
