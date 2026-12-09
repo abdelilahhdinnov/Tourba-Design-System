@@ -10,6 +10,12 @@ Write new entries under **Unreleased**. `npm run release` moves them under the n
 
 ## Unreleased
 
+### Added
+- `@tourba/design-system/native`: the tokens for React Native and Expo, generated from the same `tokens.json` as the web. Colours under their Figma names, spacing steps, radii, type sizes with a `font(size, weight)` helper for Inter, shadows (iOS props plus Android elevation, and `boxShadow` strings), motion and layout.
+
+### Changed
+- `react-dom` and `tailwindcss` are optional peer dependencies, so a React Native app can install the package without them.
+
 ## 0.2.0 (2026-12-08)
 
 ### Added

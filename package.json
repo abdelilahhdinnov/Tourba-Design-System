@@ -1,7 +1,7 @@
 {
   "name": "@tourba/design-system",
   "version": "0.2.0",
-  "description": "Tourba design system: tokens, Tailwind v4 theme and React components, built from the Tourba UI Figma file.",
+  "description": "Tourba design system: tokens, Tailwind v4 theme and React components, plus React Native tokens, built from the Tourba UI Figma file.",
   "private": true,
   "type": "module",
   "bin": {
@@ -14,6 +14,12 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./native": {
+      "types": "./dist/native/index.d.ts",
+      "react-native": "./dist/native/index.js",
+      "import": "./dist/native/index.js",
+      "default": "./dist/native/index.js"
     },
     "./styles.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens.css",
@@ -32,15 +38,16 @@
     "CLAUDE.md"
   ],
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs && node scripts/build-logos.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-native.mjs && node scripts/build-logos.mjs",
     "build:js": "esbuild src/index.ts --bundle --format=esm --jsx=automatic --loader:.svg=text --external:react --external:react-dom --external:react/jsx-runtime --external:@untitledui/icons --outfile=dist/index.js",
     "build:types": "tsc -p tsconfig.json",
     "build:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
-    "build": "npm run tokens && npm run build:js && npm run build:types && npm run build:css",
+    "build": "npm run tokens && npm run build:js && npm run build:native && npm run build:types && npm run build:css",
     "build:artifact": "node scripts/build-artifact.mjs",
     "prepare": "npm run build",
     "demo": "npm --prefix examples/demo install && npm --prefix examples/demo run dev",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "build:native": "esbuild src/native/index.ts --bundle --format=esm --target=es2019 --outfile=dist/native/index.js"
   },
   "dependencies": {
     "@untitledui/icons": "^0.0.23"
@@ -63,5 +70,13 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/abdelilahhdinnov/Tourba-Design-System.git"
+  },
+  "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
   }
 }

@@ -1,6 +1,6 @@
 ---
 name: tourba-ui
-description: Build user interfaces for TOURBA projects with the Tourba design system (React + Tailwind v4). Use whenever creating or changing any UI, page, screen, component, dashboard, form or styling in a Tourba project, or when asked to make something "on brand" for Tourba.
+description: Build user interfaces for TOURBA projects with the Tourba design system (React + Tailwind v4 on the web, tokens for React Native on mobile). Use whenever creating or changing any UI, page, screen, component, dashboard, form or styling in a Tourba project, or when asked to make something "on brand" for Tourba.
 ---
 
 # Tourba UI
@@ -38,6 +38,22 @@ In the app's main CSS:
 ```
 
 In `index.html`, load Inter at weights 400, 500, 600 and 700 from Google Fonts (`Roboto Mono` only if you show code).
+
+## React Native (mobile apps)
+
+Import tokens from `@tourba/design-system/native`; never copy hex values or sizes into the app. There are no native components yet, so build from React Native views with these tokens, and the hard rules below still apply.
+
+```tsx
+import { color, space, radius, shadow, font } from '@tourba/design-system/native';
+const card = { backgroundColor: color['bg-primary'], borderColor: color['border-secondary'], borderWidth: 1, borderRadius: radius.lg, padding: space[6], ...shadow.xs };
+const title = { ...font('lg', 'semibold'), color: color['text-primary'] };
+```
+
+- Colour names are the web class names: `color['text-tertiary']`, `color['bg-brand-solid']`, `color['utility-success-50']`.
+- Spacing only from `space[1 | 2 | 3 | 4 | 6 | 8 | 12 | 20]`; radius only from `radius.sm | md | lg | xl | full`.
+- Text always through `font(size, weight)`, which sets the Inter file per weight (load Inter 400/500/600/700 with `@expo-google-fonts/inter`). Never set `fontWeight` on Inter text.
+- Shadows with `...shadow.xs` (cards) or `shadow.lg` (sheets, menus); they include Android `elevation`.
+- Screen padding `layout.paddingMobile` (16). Touch targets at least 44 high.
 
 ## Hard rules
 
