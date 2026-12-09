@@ -57,7 +57,7 @@ sh(`git commit -q -m "Release v${next}"`);
 // Pass the notes through a file: backticks in them would otherwise run in the shell.
 const tagMsg = '.release-tag-msg';
 writeFileSync(tagMsg, `v${next}\n\n${notes}\n`);
-try { sh(`git tag -a v${next} -F ${tagMsg}`); } finally { unlinkSync(tagMsg); }
+try { sh(`git tag -a v${next} --cleanup=verbatim -F ${tagMsg}`); } finally { unlinkSync(tagMsg); }
 sh(`git push -q origin main v${next}`);
 
 console.log(`\n✔ Released v${next} and pushed the tag.
