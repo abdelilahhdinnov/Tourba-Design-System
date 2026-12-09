@@ -1,6 +1,6 @@
 {
   "name": "@tourba/design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Tourba design system: tokens, Tailwind v4 theme and React components, plus React Native tokens, built from the Tourba UI Figma file.",
   "private": true,
   "type": "module",

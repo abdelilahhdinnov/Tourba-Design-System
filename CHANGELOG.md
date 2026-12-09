@@ -10,6 +10,8 @@ Write new entries under **Unreleased**. `npm run release` moves them under the n
 
 ## Unreleased
 
+## 0.3.0 (2026-12-09)
+
 ### Added
 - `@tourba/design-system/native`: the tokens for React Native and Expo, generated from the same `tokens.json` as the web. Colours under their Figma names, spacing steps, radii, type sizes with a `font(size, weight)` helper for Inter, shadows (iOS props plus Android elevation, and `boxShadow` strings), motion and layout.
 
