@@ -86,7 +86,7 @@ Keep clear space of half the logo's height on every side, keep it at least 24px 
 
 Each has guidelines and a live preview on this page.
 
-- **Navigation:** `Sidebar`, `Tabs`
+- **Navigation:** `AppShell` (+ `AppHeader`, `tourbaNavigation`), `Sidebar`, `Tabs`
 - **Layout and data:** `Card`, `Stat`, `Table`
 - **Actions:** `Button`, `ButtonGroup`, `ButtonUtility`, `CloseButton`, `Dropdown`
 - **Forms:** `Input`, `Textarea`, `Select`, `VerificationCodeInput`, `Checkbox` (+ `Radio`), `RadioGroup`, `Toggle`, `Slider`
@@ -99,7 +99,7 @@ Each has guidelines and a live preview on this page.
 The code lives in the private `abdelilahhdinnov/Tourba-Design-System` repository. `tokens/tokens.json` is the source of truth; `npm run build` generates the CSS variables and the Tailwind theme.
 
 ```bash
-npm i github:abdelilahhdinnov/Tourba-Design-System#v0.1.0 @untitledui/icons
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.4.0 @untitledui/icons
 ```
 
 ```css
@@ -119,6 +119,18 @@ import { Plus, SearchLg } from '@untitledui/icons';
 ```
 
 Tailwind's default palette, type scale, radii and shadows are switched off: only Tourba tokens exist, named as in Figma (`bg-primary`, `text-tertiary`, `border-secondary`, `text-fg-quaternary`, `bg-utility-brand-50`, `text-display-xs`, `rounded-xl`, `shadow-xs`). Claude follows the `tourba-ui` skill in every Tourba project.
+
+## Screens: web and tablet
+
+Every screen is designed twice, inside `AppShell`: **web** at 1440px with the sidebar, and **tablet** at 1280px with no sidebar (the navigation opens from the header). The page background is white; grey `bg-secondary` is for tiles, table headers and bands.
+
+## React Native
+
+The mobile app uses `@tourba/design-system/native`: the same tokens plus Typography, Button, ButtonGroup, Input, Select (bottom sheet), Checkbox, RadioGroup, Toggle, Field, Card, Badge, Avatar, Alert, ProgressBar, Tabs and Modal. Props and colours match the web components where they can; touch targets are at least 44px, and icons are passed in. `npm run preview:native` shows them at phone width in a browser.
+
+```tsx
+import { Button, Badge } from '@tourba/design-system/native';
+```
 
 ## Sources and assumptions
 

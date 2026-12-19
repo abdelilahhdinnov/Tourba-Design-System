@@ -55,7 +55,7 @@ cpSync(join(repo, 'artifact/components'), join(out, 'components'), { recursive: 
 if (existsSync(join(repo, 'artifact/assets'))) cpSync(join(repo, 'artifact/assets'), join(out, 'assets'), { recursive: true });
 
 // ---- bundle.js: one classic script assigning window.Tourba, React from window -------------
-const names = ['Sidebar', 'Tabs', 'Button', 'ButtonGroup', 'ButtonUtility', 'CloseButton', 'Dropdown', 'Input', 'Textarea', 'Select',
+const names = ['AppShell', 'AppHeader', 'Sidebar', 'Tabs', 'Button', 'ButtonGroup', 'ButtonUtility', 'CloseButton', 'Dropdown', 'Input', 'Textarea', 'Select',
   'VerificationCodeInput', 'Checkbox', 'RadioGroup', 'Toggle', 'Slider', 'Card', 'Stat', 'Table', 'Badge', 'Tag', 'Avatar',
   'FeaturedIcon', 'Tooltip', 'Alert', 'Modal', 'ProgressBar', 'ProgressCircle', 'VideoPlayer', 'Logo'];
 const res = await build({

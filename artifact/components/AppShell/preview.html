@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=620 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AppShell — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Tourba, h = React.createElement;
+  var page = h('div',{className:'flex flex-col gap-6'},
+    h('div',{className:'flex items-center justify-between'},
+      h('h1',{className:'text-display-xs font-semibold text-primary'},'Farmers'),
+      h(T.Button,{size:'sm'},'Add farmer')),
+    h('div',{className:'grid grid-cols-3 gap-4'},
+      h(T.Stat,{label:'Farmers',value:'1,284'}), h(T.Stat,{label:'Enrolled',value:'962'}), h(T.Stat,{label:'Engaged area',value:'8,410 ha'})));
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.AppShell,{device:'web',activeId:'farmers',user:{name:'Meryem Alaoui'},notifications:3}, page));
+</script>
+</body>
+</html>
