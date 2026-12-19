@@ -1,30 +1,15 @@
-// @tourba/design-system/native — Tourba tokens for React Native.
-// No React, CSS or DOM code: safe to import in any React Native or Expo app.
-import { text, type TextToken } from './tokens';
-
+// @tourba/design-system/native — Tourba tokens and components for React Native.
+// No CSS or DOM code: safe to import in any React Native or Expo app.
 export * from './tokens';
-
-/**
- * Inter font family names, one per weight. On Android a custom font needs one file per
- * weight, so pick the weight with fontFamily rather than fontWeight.
- * These are the names @expo-google-fonts/inter registers:
- *   useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold })
- * Loading the files under other names? Register them with these names instead.
- */
-export const fontFamily = {
-  regular: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  semibold: 'Inter_600SemiBold',
-  bold: 'Inter_700Bold',
-} as const;
-export type FontWeightToken = keyof typeof fontFamily;
-
-/**
- * A complete text style: size, line height, letter spacing and weight.
- *   <Text style={[font('md', 'medium'), { color: color['text-secondary'] }]}>Label</Text>
- * Display sizes default to semibold, the rest to regular, as in Figma.
- */
-export function font(size: TextToken, weight?: FontWeightToken) {
-  const w = weight ?? (size.startsWith('display') ? 'semibold' : 'regular');
-  return { ...text[size], fontFamily: fontFamily[w] };
-}
+export * from './font';
+export { Typography, Field, type NativeIcon, type TypographyProps, type FieldProps } from './components/shared';
+export { Button, type ButtonProps, type ButtonHierarchy, type ButtonSize } from './components/Button';
+export { Input, type InputProps } from './components/Input';
+export { Select, type SelectProps, type SelectOption } from './components/Select';
+export { Checkbox, RadioGroup, Toggle, type CheckboxProps, type RadioGroupProps, type RadioOption, type ToggleProps } from './components/Choice';
+export { Modal, type ModalProps } from './components/Modal';
+export {
+  Badge, Avatar, Card, Alert, ProgressBar, ButtonGroup, Tabs,
+  type BadgeProps, type BadgeColor, type AvatarProps, type AvatarSize, type CardProps, type AlertProps, type AlertTone,
+  type ProgressBarProps, type ButtonGroupProps, type ButtonGroupItem, type TabsProps,
+} from './components/Display';

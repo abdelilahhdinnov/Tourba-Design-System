@@ -1,6 +1,6 @@
 ---
 name: tourba-ui
-description: Build user interfaces for TOURBA projects with the Tourba design system (React + Tailwind v4 on the web, tokens for React Native on mobile). Use whenever creating or changing any UI, page, screen, component, dashboard, form or styling in a Tourba project, or when asked to make something "on brand" for Tourba.
+description: Build user interfaces for TOURBA projects with the Tourba design system (React + Tailwind v4 on the web, React Native components and tokens on mobile). Use whenever creating or changing any UI, page, screen, component, dashboard, form or styling in a Tourba project, or when asked to make something "on brand" for Tourba.
 ---
 
 # Tourba UI
@@ -11,7 +11,7 @@ Every Tourba interface uses the `@tourba/design-system` package. Its tokens, Tai
 
 1. Check the project is wired up (see Setup). If it isn't, set it up first.
 2. Prefer an existing component. Read its props in `node_modules/@tourba/design-system/dist/components/*.d.ts`.
-   - **Layout and navigation:** `Sidebar` (app navigation), `Card`, `Tabs`
+   - **Layout and navigation:** `AppShell` / `AppHeader` (the platform frame, web and tablet), `Sidebar` (app navigation), `Card`, `Tabs`
    - **Actions:** `Button`, `ButtonGroup`, `ButtonUtility` (icon button with tooltip), `CloseButton`, `Dropdown` (action menu)
    - **Forms:** `Input`, `Textarea`, `Select`, `VerificationCodeInput`, `Checkbox`, `Radio`, `RadioGroup` (list or cards), `Toggle`, `Slider`, `Field` (label + hint wrapper for custom controls)
    - **Data:** `Table`, `Stat`
@@ -41,11 +41,17 @@ In `index.html`, load Inter at weights 400, 500, 600 and 700 from Google Fonts (
 
 ## React Native (mobile apps)
 
-Import tokens from `@tourba/design-system/native`; never copy hex values or sizes into the app. There are no native components yet, so build from React Native views with these tokens, and the hard rules below still apply.
+Import components and tokens from `@tourba/design-system/native`; never copy hex values or sizes into the app. The hard rules below still apply.
+
+- Components first: `Button`, `ButtonGroup`, `Input` (`multiline` for text areas), `Select` (bottom sheet), `Checkbox`, `RadioGroup`, `Toggle`, `Card`, `Badge`, `Avatar`, `Alert`, `ProgressBar`, `Tabs`, `Modal` (`variant="sheet"` by default, `"dialog"` for centred), `Typography` for all text.
+- Props mirror the web: `hierarchy`, `size`, `destructive`, `label`, `hint`, `error`, `required`, `color`, `tone`. Use `onPress`; Toggle takes `value` and `onValueChange`.
+- Icons: pass any icon component taking `size` and `color` (for example from `lucide-react-native`); never draw icons with text characters.
+- Main screen action: `<Button size="lg" fullWidth>` at the bottom. Confirmations: `Modal` with stacked full-width buttons, main action first.
+- For custom views, use the tokens:
 
 ```tsx
 import { color, space, radius, shadow, font } from '@tourba/design-system/native';
-const card = { backgroundColor: color['bg-primary'], borderColor: color['border-secondary'], borderWidth: 1, borderRadius: radius.lg, padding: space[6], ...shadow.xs };
+const card = { backgroundColor: color['bg-primary'], borderColor: color['border-secondary'], borderWidth: 1, borderRadius: radius.lg, padding: space[4], ...shadow.xs };
 const title = { ...font('lg', 'semibold'), color: color['text-primary'] };
 ```
 
@@ -72,7 +78,8 @@ const title = { ...font('lg', 'semibold'), color: color['text-primary'] };
 - **Shape:** five radii only. `rounded-sm` 4px (tags, checkboxes), `rounded-md` 8px (buttons, inputs, menus, tooltips, sidebar items), `rounded-lg` 16px (cards, tables, video), `rounded-xl` 24px (modals), `rounded-full` (badges, avatars, toggles).
 - **Elevation:** `shadow-xs` on inputs and secondary buttons (`shadow-xs-skeuomorphic`), `shadow-sm` on cards if needed, `shadow-lg` on menus and tooltips, `shadow-xl` on modals.
 - **One primary `Button` per view.** Secondary actions are `hierarchy="secondary"`, toolbar actions `tertiary`, inline links `link-color`.
-- **App layout:** `Sidebar` on the left, the page on `bg-secondary` with content in `max-w-container` (1280px), `mx-auto px-8 py-8`. Page title `text-display-xs`, then KPI `Stat`s in `Card`s, then `Tabs` and a `Table`. Lists of records are `Table`; choices from a list are `Select`; actions on a row are a `Dropdown` with `trigger="icon"`; confirmations are `Modal`; page messages are `Alert`.
+- **App layout:** every Tourba screen sits in `<AppShell device="web" | "tablet" activeId="…" user={…}>` and is designed twice: web at 1440px (sidebar + header) and tablet at 1280px (no sidebar; the header's menu button opens the navigation). Never rebuild the sidebar or header by hand, and keep the `tourbaNavigation` order. The page background is always white (`bg-primary`); grey `bg-secondary` is only for section headers and fills inside it. Content sits in `max-w-container` (1280px), `mx-auto px-8 py-8`. Page title `text-display-xs`, then KPI `Stat`s in `Card`s, then `Tabs` and a `Table`. Lists of records are `Table`; choices from a list are `Select`; actions on a row are a `Dropdown` with `trigger="icon"`; confirmations are `Modal`; page messages are `Alert`.
+- **Lean content:** no subtitle under a section title unless it adds a fact, no footnotes or legends when the labels explain themselves, no alert that repeats a table. Keep labels short so table cells, badges and grid cells stay on one line, never truncated.
 - **Light only:** Tourba has no dark theme. Don't add `dark:` classes, a theme toggle or `prefers-color-scheme` styles.
 - **Motion:** components animate themselves. For custom elements use only `animate-tb-fade-in`, `animate-tb-fade-out`, `animate-tb-scale-in`, `animate-tb-slide-down`, `animate-tb-slide-up`, `animate-tb-spin`, and `transition` with the default duration. No animation libraries. Reduced motion is handled globally.
 - **Accessibility:** visible labels (or `aria-label` on icon-only buttons), `focus-visible:focus-ring` on custom interactive elements (`focus-ring-error` for invalid ones), never colour as the only signal, 44px touch targets on mobile.

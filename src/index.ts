@@ -23,6 +23,7 @@ export * from './components/Tooltip';
 export * from './components/VerificationCodeInput';
 export * from './components/VideoPlayer';
 export * from './components/Alert';
+export * from './components/AppShell';
 export * from './components/Card';
 export * from './components/Modal';
 export * from './components/Sidebar';

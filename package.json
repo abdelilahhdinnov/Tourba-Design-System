@@ -1,7 +1,7 @@
 {
   "name": "@tourba/design-system",
   "version": "0.3.0",
-  "description": "Tourba design system: tokens, Tailwind v4 theme and React components, plus React Native tokens, built from the Tourba UI Figma file.",
+  "description": "Tourba design system: tokens, Tailwind v4 theme and React components for the web, plus React Native components and tokens, built from the Tourba UI Figma file.",
   "private": true,
   "type": "module",
   "bin": {
@@ -47,7 +47,8 @@
     "prepare": "npm run build",
     "demo": "npm --prefix examples/demo install && npm --prefix examples/demo run dev",
     "release": "node scripts/release.mjs",
-    "build:native": "esbuild src/native/index.ts --bundle --format=esm --target=es2019 --outfile=dist/native/index.js"
+    "build:native": "esbuild src/native/index.ts --bundle --format=esm --target=es2019 --jsx=automatic --external:react --external:react-native --external:react/jsx-runtime --outfile=dist/native/index.js",
+    "preview:native": "npm --prefix examples/native-preview install && npm --prefix examples/native-preview run dev"
   },
   "dependencies": {
     "@untitledui/icons": "^0.0.23"
@@ -55,7 +56,8 @@
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "react-native": ">=0.74"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
@@ -64,6 +66,7 @@
     "esbuild": "^0.28.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-native": "^0.76.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   },
@@ -76,6 +79,9 @@
       "optional": true
     },
     "tailwindcss": {
+      "optional": true
+    },
+    "react-native": {
       "optional": true
     }
   }

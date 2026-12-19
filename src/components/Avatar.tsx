@@ -13,6 +13,8 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
   initials?: string;
   /** xs 24 · sm 32 · md 40 · lg 48 · xl 56 · 2xl 64px. Default md. */
   size?: AvatarSize;
+  /** Initials placeholder: neutral grey, or brand = solid green with white initials (the signed-in user in the app header). Default neutral. */
+  color?: 'neutral' | 'brand';
   /** Green dot (online) or grey dot (offline) at the bottom right. */
   status?: 'online' | 'offline';
   /** Brand check badge at the bottom right. */
@@ -34,7 +36,7 @@ function initialsOf(name?: string) {
 }
 
 /** Round user or company image with initials and placeholder fallbacks (Figma "Avatar"). */
-export function Avatar({ src, name, initials, size = 'md', status, verified, companyLogo, className, ...rest }: AvatarProps) {
+export function Avatar({ src, name, initials, size = 'md', color = 'neutral', status, verified, companyLogo, className, ...rest }: AvatarProps) {
   const [broken, setBroken] = React.useState(false);
   React.useEffect(() => setBroken(false), [src]);
   const showImg = src && !broken;
@@ -48,11 +50,11 @@ export function Avatar({ src, name, initials, size = 'md', status, verified, com
       {showImg ? (
         <img src={src} alt="" onError={() => setBroken(true)} className="size-full rounded-full bg-avatar-bg-neutral object-cover ring-1 ring-inset ring-black/8" />
       ) : (
-        <span className="flex size-full items-center justify-center rounded-full border border-secondary bg-tertiary">
+        <span className={cx('flex size-full items-center justify-center rounded-full', color === 'brand' ? 'bg-brand-solid' : 'border border-secondary bg-tertiary')}>
           {letters ? (
-            <span aria-hidden="true" className={cx('font-semibold text-quaternary', text[size])}>{letters}</span>
+            <span aria-hidden="true" className={cx('font-semibold', color === 'brand' ? 'text-white' : 'text-quaternary', text[size])}>{letters}</span>
           ) : (
-            <User01 aria-hidden="true" className={cx('text-fg-quaternary', icon[size])} />
+            <User01 aria-hidden="true" className={cx(color === 'brand' ? 'text-fg-white' : 'text-fg-quaternary', icon[size])} />
           )}
         </span>
       )}

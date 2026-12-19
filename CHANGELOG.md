@@ -10,6 +10,16 @@ Write new entries under **Unreleased**. `npm run release` moves them under the n
 
 ## Unreleased
 
+### Added
+- `AppShell`, `AppHeader` and `tourbaNavigation`: the Tourba platform frame. `device="web"` (design at 1440px) puts the sidebar on the left and the header beside it; `device="tablet"` (1280px) has no sidebar, and its header holds a menu button that opens the navigation as a drawer, the Online/Offline status, the centred TOURBA wordmark, the bell and the avatar menu. The navigation keeps the platform's order: Dashboards · CRM · Map view · Analysis · Admin interface. The page background is white. Also exports `TractorIcon` and `ShieldUserIcon`.
+- `Sidebar` sections can be folding groups: give a section an `icon` and its title becomes a row with a chevron, its items indented (`defaultOpen`, default true). `divider: true` draws a line above a section. Long labels now wrap instead of being cut. The current item's icon is brand green.
+- `Avatar` `color="brand"`: solid green with white initials, for the signed-in user.
+- React Native components in `@tourba/design-system/native`: Typography, Button, ButtonGroup, Input, Select (bottom sheet), Checkbox, RadioGroup, Toggle, Field, Card, Badge, Avatar, Alert, ProgressBar, Tabs and Modal (sheet or dialog). Same props and colours as the web components where they can be, 44 minimum touch height, screen-reader roles and states. Icons are passed in, so no icon library is required.
+- `examples/native-preview`: every native component at phone width in a browser, through react-native-web (`npm run preview:native`).
+
+### Changed
+- `react-native` is an optional peer dependency (0.74 or later), needed only for the native components.
+
 ## 0.3.0 (2026-12-09)
 
 ### Added

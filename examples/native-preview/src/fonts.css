@@ -1,0 +1,5 @@
+/* The family names that @expo-google-fonts/inter registers in a real app. */
+@font-face { font-family: Inter_400Regular; src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter_500Medium; src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter_600SemiBold; src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: Inter_700Bold; src: url('@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2'); }
