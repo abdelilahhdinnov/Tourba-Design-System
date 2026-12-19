@@ -24,7 +24,7 @@ Every Tourba interface uses the `@tourba/design-system` package. Its tokens, Tai
 ## Setup (React + Tailwind v4)
 
 ```bash
-npm i github:abdelilahhdinnov/Tourba-Design-System#v0.3.0 @untitledui/icons
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.4.0 @untitledui/icons
 ```
 
 Always install a release tag. For an existing app, run `npx tourba-ds version` to see the installed version, and `npx tourba-ds upgrade` to move to the latest release. Never install from `main` and never edit `node_modules`. If a component lacks something you need, say so instead of working around it.

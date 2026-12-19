@@ -10,6 +10,8 @@ Write new entries under **Unreleased**. `npm run release` moves them under the n
 
 ## Unreleased
 
+## 0.4.0 (2026-12-19)
+
 ### Added
 - `AppShell`, `AppHeader` and `tourbaNavigation`: the Tourba platform frame. `device="web"` (design at 1440px) puts the sidebar on the left and the header beside it; `device="tablet"` (1280px) has no sidebar, and its header holds a menu button that opens the navigation as a drawer, the Online/Offline status, the centred TOURBA wordmark, the bell and the avatar menu. The navigation keeps the platform's order: Dashboards · CRM · Map view · Analysis · Admin interface. The page background is white. Also exports `TractorIcon` and `ShieldUserIcon`.
 - `Sidebar` sections can be folding groups: give a section an `icon` and its title becomes a row with a chevron, its items indented (`defaultOpen`, default true). `divider: true` draws a line above a section. Long labels now wrap instead of being cut. The current item's icon is brand green.

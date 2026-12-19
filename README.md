@@ -7,7 +7,7 @@ The Tourba design system: design tokens, a Tailwind v4 theme and React component
 ## Use it in a project
 
 ```bash
-npm i github:abdelilahhdinnov/Tourba-Design-System#v0.3.0 @untitledui/icons
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.4.0 @untitledui/icons
 ```
 
 Always install a release tag (`#vX.Y.Z`), so each app stays on a known version until you choose to upgrade. See [Versions](#versions).
@@ -42,7 +42,7 @@ Tourba interfaces are light-only: there is no dark theme.
 The mobile apps use `@tourba/design-system/native`: the same tokens as the web, and React Native components built from them. No CSS or DOM code, so it works in any React Native or Expo app.
 
 ```bash
-npm i github:abdelilahhdinnov/Tourba-Design-System#v0.3.0
+npm i github:abdelilahhdinnov/Tourba-Design-System#v0.4.0
 npx expo install @expo-google-fonts/inter expo-font
 ```
 
